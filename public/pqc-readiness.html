@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PQC Readiness Program | Post-Quantum Cryptography Consulting for Enterprises | Laurelshield</title>
+  <meta name="description" content="Laurelshield's PQC Readiness Program helps enterprises and public-sector organizations in the US, Canada and worldwide discover their cryptography, rank quantum risk, design a crypto-agile target state and migrate on schedule. Fixed-scope engagements from 2 weeks to 12 months, with written rules of engagement.">
+  <meta name="keywords" content="post-quantum cryptography consulting, PQC readiness, crypto agility, cryptographic bill of materials, CBOM, quantum risk assessment, NIST FIPS 203, ML-KEM, CNSA 2.0, PQC migration roadmap, Canada, United States">
+  <meta name="author" content="Laurelshield">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#B026FF">
+  <link rel="canonical" href="https://security.laurelshield.com/pqc-readiness.html">
+  <link rel="icon" type="image/png" href="/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/favicon-180.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Laurelshield">
+  <meta property="og:title" content="PQC Readiness Program | Enterprise Post-Quantum Cryptography Consulting">
+  <meta property="og:description" content="Discover your cryptography, rank the quantum risk, design a crypto-agile target state and migrate on schedule. For enterprises and public-sector organizations in the US, Canada and worldwide.">
+  <meta property="og:url" content="https://security.laurelshield.com/pqc-readiness.html">
+  <meta property="og:image" content="https://security.laurelshield.com/images/laurelshield-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PQC Readiness Program | Laurelshield">
+  <meta name="twitter:description" content="Enterprise post-quantum cryptography readiness: discovery, risk scoring, crypto-agile architecture, procurement requirements and board briefing.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "PQC Readiness Program",
+    "serviceType": "Post-quantum cryptography readiness consulting",
+    "description": "Enterprise post-quantum cryptography readiness: cryptographic discovery and CBOM, quantum risk scoring, crypto-agility architecture, technical strategy and implementation case, procurement requirements, tabletop exercise and board briefing.",
+    "url": "https://security.laurelshield.com/pqc-readiness.html",
+    "provider": {
+      "@type": "ProfessionalService",
+      "name": "Laurelshield",
+      "url": "https://security.laurelshield.com",
+      "telephone": "+1-403-966-8833",
+      "email": "contact@laurelshield.com",
+      "logo": "https://security.laurelshield.com/images/laurelshield-logo.png"
+    },
+    "areaServed": [
+      { "@type": "Country", "name": "United States" },
+      { "@type": "Country", "name": "Canada" },
+      { "@type": "Place", "name": "Worldwide (remote delivery)" }
+    ],
+    "audience": { "@type": "BusinessAudience", "audienceType": "Enterprises, regulated industries and public-sector organizations" },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "PQC Readiness Program engagement models",
+      "itemListElement": [
+        { "@type": "Offer", "name": "PQC Executive Briefing and Tabletop (2 weeks)", "priceCurrency": "USD", "price": "9500" },
+        { "@type": "Offer", "name": "PQC Readiness Assessment (6 weeks)", "priceCurrency": "USD", "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "USD", "minPrice": "38000", "maxPrice": "65000" } },
+        { "@type": "Offer", "name": "PQC Roadmap and Architecture (12 weeks)", "priceCurrency": "USD", "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "USD", "minPrice": "95000", "maxPrice": "165000" } },
+        { "@type": "Offer", "name": "PQC Program Partner (6 to 12 months)", "priceCurrency": "USD", "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "USD", "minPrice": "18000", "maxPrice": "32000", "unitText": "per month" } }
+      ]
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #000000; --bg-alt: #0A0A0F; --bg-card: #0D0D12;
+      --accent: #B026FF; --accent-dim: rgba(176, 38, 255, 0.15); --accent-glow: rgba(176, 38, 255, 0.4);
+      --text: #FFFFFF; --text-2: #D6D6DE; --text-3: #A6A6B3;
+      --border: rgba(255, 255, 255, 0.18); --border-soft: rgba(255, 255, 255, 0.1);
+      --ok: #16C60C;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+      --max: 1200px; --nav-h: 96px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+    body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: var(--text); text-decoration: none; transition: color 150ms var(--ease); }
+    a:hover { color: var(--accent); }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .skip-link { position: absolute; top: -100%; left: 16px; z-index: 10000; padding: 12px 24px; background: var(--accent); color: #fff; font-weight: 600; font-size: 14px; }
+    .skip-link:focus { top: 0; color: #fff; }
+
+    /* Nav */
+    .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; height: var(--nav-h); display: flex; align-items: center; background: #000; border-bottom: 1px solid var(--border-soft); }
+    .navbar nav { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .nav-brand img { height: 58px; width: auto; }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links a { color: #fff; font-size: 14px; font-weight: 500; padding: 8px 12px 5px; border-bottom: 3px solid transparent; }
+    .nav-links a:hover, .nav-links a.active { border-bottom-color: var(--accent); color: #fff; }
+    .nav-links a.nav-cta { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; margin-left: 6px; background: #fff; color: var(--accent); font-size: 14px; font-weight: 600; white-space: nowrap; border-bottom: none; }
+    .nav-links a.nav-cta:hover { background: #F3F2F1; color: var(--accent); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; padding: 8px; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #fff; transition: all 300ms var(--ease); }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+    @media (max-width: 1024px) {
+      .hamburger { display: flex; z-index: 1001; }
+      .nav-links { position: fixed; top: 0; right: -100%; width: 290px; height: 100vh; flex-direction: column; align-items: stretch; gap: 4px; background: #050508; padding: 110px 24px 40px; border-left: 1px solid var(--border); transition: right 300ms var(--ease); }
+      .nav-links.open { right: 0; }
+      .nav-links a { font-size: 16px; padding: 12px 16px; }
+      .nav-links a.nav-cta { margin: 8px 0 0; background: var(--accent); color: #fff; justify-content: center; }
+      .nav-links a.nav-cta:hover { background: #fff; color: var(--accent); }
+    }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 30px; font-size: 15px; font-weight: 600; cursor: pointer; border: 2px solid transparent; transition: all 300ms var(--ease); font-family: var(--font-sans); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { background: #fff; color: var(--accent); border-color: #fff; transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,0.45); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .btn-sm { padding: 10px 22px; font-size: 14px; }
+
+    /* Hero */
+    .hero { position: relative; padding: calc(var(--nav-h) + 80px) 0 72px; overflow: hidden; background: radial-gradient(ellipse at 70% 0%, rgba(176,38,255,0.22) 0%, transparent 55%), radial-gradient(ellipse at 0% 100%, rgba(176,38,255,0.10) 0%, transparent 50%), #000; }
+    .hero::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(180deg, #000 0%, transparent 85%); -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%); pointer-events: none; }
+    .hero .container { position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border: 1px solid var(--accent-glow); background: var(--accent-dim); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.4px; margin-bottom: 26px; }
+    .eyebrow .dot { width: 8px; height: 8px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .hero h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.05; font-weight: 800; letter-spacing: -1px; max-width: 900px; margin-bottom: 24px; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero .lead { font-size: clamp(17px, 2vw, 21px); color: var(--text-2); max-width: 760px; margin-bottom: 36px; line-height: 1.65; }
+    .hero .lead strong { color: #fff; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 52px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); border: 1px solid var(--border); max-width: 980px; background: rgba(0,0,0,0.5); }
+    .stat { padding: 22px 24px; border-right: 1px solid var(--border-soft); }
+    .stat:last-child { border-right: none; }
+    .stat-n { font-size: 24px; font-weight: 800; color: var(--accent); line-height: 1.15; }
+    .stat-l { font-size: 13px; color: var(--text-3); margin-top: 6px; }
+
+    /* Sections */
+    .section { padding: 96px 0; }
+    .section.alt { background: var(--bg-alt); border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); }
+    .section-head { max-width: 820px; margin: 0 auto 56px; text-align: center; }
+    .kicker { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 14px; }
+    .section-head h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; font-weight: 700; margin-bottom: 16px; letter-spacing: -0.4px; }
+    .section-head p { color: var(--text-2); font-size: 18px; line-height: 1.7; }
+    .grid { display: grid; gap: 24px; }
+    .g3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .g4 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card { background: var(--bg-card); border: 1px solid var(--border); padding: 30px; transition: border-color 300ms var(--ease), box-shadow 300ms var(--ease), transform 300ms var(--ease); }
+    .card:hover { border-color: var(--accent); box-shadow: 0 2px 14px rgba(176,38,255,0.18); transform: translateY(-2px); }
+    .card h3 { font-size: 19px; font-weight: 650; margin-bottom: 10px; line-height: 1.3; }
+    .card p { color: var(--text-2); font-size: 15px; line-height: 1.65; }
+    .card-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: var(--accent-dim); color: var(--accent); margin-bottom: 18px; }
+    .card-icon svg, .card-icon i { width: 24px; height: 24px; }
+    .tick { margin: 14px 0 0; }
+    .tick li { position: relative; padding: 6px 0 6px 26px; font-size: 14.5px; color: var(--text-2); line-height: 1.55; }
+    .tick li::before { content: ''; position: absolute; left: 0; top: 12px; width: 14px; height: 14px; border: 2px solid var(--accent); background: var(--accent-dim); }
+
+    /* Phases */
+    .phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 0; border: 1px solid var(--border); }
+    .phase { padding: 28px 28px 30px; border-right: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); position: relative; background: var(--bg-card); }
+    .phase-n { font-family: var(--font-mono); font-size: 13px; color: var(--accent); letter-spacing: 1px; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 8px; }
+    .phase-n span:last-child { color: var(--text-3); }
+    .phase h3 { font-size: 20px; margin-bottom: 8px; }
+    .phase p { color: var(--text-2); font-size: 15px; }
+    .phase .out { margin-top: 12px; font-size: 13.5px; color: var(--text-3); border-top: 1px dashed var(--border); padding-top: 10px; }
+    .phase .out b { color: #fff; font-weight: 600; }
+
+    /* Two column */
+    .split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: start; }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+    .panel { border: 1px solid var(--border); background: var(--bg-card); padding: 32px; }
+    .panel h3 { font-size: 22px; margin-bottom: 6px; }
+    .panel .sub { color: var(--text-3); font-size: 14px; margin-bottom: 14px; }
+    .kit-list li { display: flex; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--border-soft); font-size: 14.5px; color: var(--text-2); }
+    .kit-list li:last-child { border-bottom: none; }
+    .kit-list .n { font-family: var(--font-mono); color: var(--accent); min-width: 22px; }
+    .kit-list b { color: #fff; font-weight: 600; }
+
+    /* Pricing */
+    .model { display: flex; flex-direction: column; background: var(--bg-card); border: 1px solid var(--border); padding: 30px; position: relative; transition: border-color 300ms var(--ease), box-shadow 300ms var(--ease); }
+    .model:hover { border-color: var(--accent); box-shadow: 0 2px 14px rgba(176,38,255,0.18); }
+    .model.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+    .badge { display: inline-block; align-self: flex-start; padding: 4px 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; background: var(--accent-dim); color: var(--accent); margin-bottom: 16px; }
+    .model h3 { font-size: 21px; line-height: 1.25; margin-bottom: 6px; }
+    .model .dur { font-family: var(--font-mono); font-size: 13px; color: var(--text-3); margin-bottom: 16px; }
+    .price { font-size: 30px; font-weight: 800; line-height: 1.1; color: #fff; min-height: 66px; }
+    .price small { font-size: 14px; font-weight: 500; color: var(--text-3); }
+    .price-note { font-size: 13px; color: var(--text-3); margin: 6px 0 18px; }
+    .model .tick { flex-grow: 1; margin-bottom: 24px; }
+    .best { font-size: 13.5px; color: var(--text-3); border-top: 1px dashed var(--border); padding-top: 12px; margin-bottom: 20px; }
+    .best b { color: #fff; }
+    .fine { max-width: 900px; margin: 34px auto 0; text-align: center; color: var(--text-3); font-size: 14px; line-height: 1.7; }
+    .fine strong { color: var(--text-2); }
+
+    /* Rules */
+    .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 0; border: 1px solid var(--border); }
+    .rule { padding: 26px 28px; border-right: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); background: var(--bg-card); }
+    .rule .id { font-family: var(--font-mono); font-size: 12px; color: var(--accent); letter-spacing: 1px; }
+    .rule h3 { font-size: 17px; margin: 6px 0 8px; }
+    .rule p { color: var(--text-2); font-size: 14.5px; line-height: 1.65; }
+
+    /* Regions */
+    .region { background: var(--bg-card); border: 1px solid var(--border); padding: 30px; }
+    .region .flag { display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; padding: 4px 10px; border: 1px solid var(--accent); color: var(--accent); margin-bottom: 14px; }
+    .region h3 { font-size: 22px; margin-bottom: 12px; }
+    .region dl { display: grid; grid-template-columns: 112px 1fr; gap: 10px 14px; font-size: 14px; }
+    .region dt { color: var(--text-3); }
+    .region dd { color: var(--text-2); }
+
+    /* Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .chip { padding: 10px 18px; border: 1px solid var(--border); background: var(--bg-card); font-size: 14.5px; color: var(--text-2); display: inline-flex; align-items: center; gap: 10px; }
+    .chip svg, .chip i { width: 18px; height: 18px; color: var(--accent); }
+
+    /* FAQ */
+    .faq { max-width: 860px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q { width: 100%; background: none; border: none; color: #fff; font-family: var(--font-sans); font-size: 17px; font-weight: 600; padding: 22px 0; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .faq-q:hover { color: var(--accent); }
+    .faq-q::after { content: '+'; font-size: 26px; color: var(--accent); flex-shrink: 0; }
+    .faq-item.open .faq-q::after { content: '\2212'; }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 300ms var(--ease); }
+    .faq-a p { color: var(--text-2); padding: 0 0 22px; font-size: 15.5px; line-height: 1.75; }
+
+    /* Contact */
+    .engage { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: start; }
+    @media (max-width: 900px) { .engage { grid-template-columns: 1fr; gap: 36px; } }
+    .engage h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin-bottom: 18px; }
+    .engage p { color: var(--text-2); font-size: 16.5px; margin-bottom: 26px; line-height: 1.7; }
+    .detail { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--text-2); font-size: 15px; }
+    .detail svg, .detail i { width: 20px; height: 20px; color: var(--accent); flex-shrink: 0; }
+    .steps { margin: 28px 0; padding: 0; list-style: none; counter-reset: s; }
+    .steps li { counter-increment: s; position: relative; padding: 0 0 18px 48px; color: var(--text-2); font-size: 15px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; }
+    .steps b { color: #fff; }
+    form { display: flex; flex-direction: column; gap: 18px; border: 1px solid var(--border); background: var(--bg-card); padding: 32px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+    .fg { display: flex; flex-direction: column; gap: 6px; }
+    .fg label { font-size: 14px; font-weight: 500; color: var(--text-2); }
+    .fg input, .fg select, .fg textarea { padding: 12px 14px; background: #000; border: 1px solid var(--border); color: #fff; font-size: 15px; font-family: var(--font-sans); outline: none; border-radius: 0; }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--accent); }
+    .fg textarea { resize: vertical; min-height: 120px; }
+    .fg select option { background: #000; }
+    .fg .err { font-size: 12px; color: #FF6B8A; min-height: 14px; }
+    .consent { font-size: 12.5px; color: var(--text-3); line-height: 1.6; }
+    .consent a { text-decoration: underline; }
+    .form-ok { display: none; text-align: center; padding: 44px 28px; border: 1px solid var(--ok); background: var(--bg-card); }
+    .form-ok h3 { font-size: 22px; margin: 14px 0 8px; }
+    .form-ok p { color: var(--text-2); margin: 0; }
+    .form-fail { display: none; color: #FF6B8A; font-size: 14px; }
+
+    /* Footer */
+    .footer { background: #050508; border-top: 1px solid var(--border-soft); padding: 56px 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-brand img { height: 48px; width: auto; margin-bottom: 14px; }
+    .footer-brand p { color: var(--text-3); font-size: 14px; line-height: 1.7; }
+    .footer h4 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+    .footer li { margin-bottom: 10px; }
+    .footer li a { color: var(--text-3); font-size: 14px; }
+    .footer li a:hover { color: var(--accent); }
+    .footer-bottom { border-top: 1px solid var(--border-soft); padding: 20px 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--text-3); }
+    .footer-bottom a { color: var(--text-3); margin-left: 20px; }
+    .footer-bottom a:hover { color: var(--accent); }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+    .reveal.revealed { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="navbar" role="banner">
+    <nav aria-label="Main navigation">
+      <a href="/" class="nav-brand" aria-label="Laurelshield home"><img src="/images/laurelshield-logo.png" alt="Laurelshield"></a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#program">Program</a></li>
+        <li><a href="#models">Models &amp; Pricing</a></li>
+        <li><a href="#rules">Rules of Engagement</a></li>
+        <li><a href="#regions">US · Canada · Global</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="/">Home</a></li>
+        <li><a href="#engage" class="nav-cta">Request a Scoping Call</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="overview" aria-label="PQC Readiness Program overview">
+      <div class="container">
+        <div class="eyebrow"><span class="dot"></span> ENTERPRISE OFFERING &nbsp;·&nbsp; UNITED STATES &nbsp;·&nbsp; CANADA &nbsp;·&nbsp; GLOBAL</div>
+        <h1>The <em>PQC Readiness Program</em>: know your cryptography, prove your plan, migrate on schedule.</h1>
+        <p class="lead">A fixed-scope program for enterprises and public-sector organizations moving to a <strong>crypto-agile, quantum-resistant security posture</strong>. We inventory the cryptography you actually run, rank the quantum risk, design the target state, write the strategy and procurement requirements, and brief your board. <strong>Independent and vendor-neutral.</strong> We do not resell PQC products.</p>
+        <div class="hero-ctas">
+          <a href="#engage" class="btn btn-primary"><i data-lucide="calendar" style="width:18px;height:18px;"></i> Request a Scoping Call</a>
+          <a href="/downloads/Laurelshield-PQC-Readiness-Program-Profile.pdf" class="btn btn-outline" download><i data-lucide="file-down" style="width:18px;height:18px;"></i> Download the Program Profile (PDF)</a>
+          <a href="https://github.com/Lawrence44r/pqc-migration-kit" class="btn btn-outline" target="_blank" rel="noopener"><i data-lucide="package-open" style="width:18px;height:18px;"></i> Get the Consulting Kit</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-n">2 wks to 12 mo</div><div class="stat-l">Four fixed-scope engagement models</div></div>
+          <div class="stat"><div class="stat-n">6 phases</div><div class="stat-l">Mobilize to board-ready</div></div>
+          <div class="stat"><div class="stat-n">9 templates</div><div class="stat-l">Laurelshield PQC Consulting Kit</div></div>
+          <div class="stat"><div class="stat-n">US · CA · Global</div><div class="stat-l">Remote-first delivery, written rules</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY NOW -->
+    <section class="section alt" id="why-now" aria-label="Why post-quantum readiness matters now">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Why now</div>
+          <h2>The standards are final. The dates are set. The inventory is the long pole.</h2>
+          <p>Migration takes years because most organizations do not know where their cryptography lives. The work that decides your timeline starts with discovery, not with picking an algorithm.</p>
+        </div>
+        <div class="grid g3">
+          <div class="card reveal">
+            <div class="card-icon"><i data-lucide="clock"></i></div>
+            <h3>Recorded today, readable later</h3>
+            <p>Adversaries can collect encrypted traffic and archives now and decrypt them once a capable quantum computer exists. Data that must stay secret for a decade is already exposed to that risk.</p>
+          </div>
+          <div class="card reveal" data-delay="1">
+            <div class="card-icon"><i data-lucide="scale"></i></div>
+            <h3>Standards and timelines are published</h3>
+            <p>NIST finalized FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) in 2024 and set a transition timeline to retire quantum-vulnerable algorithms (NIST IR 8547). NSA CNSA 2.0 and national roadmaps in Canada, the EU, the UK and Australia follow the same arc.</p>
+          </div>
+          <div class="card reveal" data-delay="2">
+            <div class="card-icon"><i data-lucide="search-check"></i></div>
+            <h3>You cannot migrate what you cannot see</h3>
+            <p>Certificates, keys, protocols, libraries, firmware and third-party services hide cryptography. A Cryptographic Bill of Materials (CBOM) turns an unknown into a ranked, owned, dated backlog.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAM PHASES -->
+    <section class="section" id="program" aria-label="Program phases">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">The program</div>
+          <h2>Six phases from first workshop to board-ready roadmap</h2>
+          <p>Each phase produces named deliverables with an accountable owner and a sign-off. You can stop after any phase with something you can use.</p>
+        </div>
+        <div class="phases reveal">
+          <div class="phase">
+            <div class="phase-n"><span>PHASE 1</span><span>Weeks 1 to 2</span></div>
+            <h3>Mobilize and scope</h3>
+            <p>Sponsor, governance, in-scope environments, access and the deadlines that actually bind you. Success measures agreed in writing.</p>
+            <div class="out"><b>Outputs:</b> engagement charter, scope statement, RAID log, deadline map</div>
+          </div>
+          <div class="phase">
+            <div class="phase-n"><span>PHASE 2</span><span>Weeks 2 to 6</span></div>
+            <h3>Discover</h3>
+            <p>Find cryptography in code, certificates, keys, protocols, devices, cloud services and vendor products, using the discovery techniques that fit your estate and naming what each one misses.</p>
+            <div class="out"><b>Outputs:</b> CBOM, discovery coverage report, owner assignments</div>
+          </div>
+          <div class="phase">
+            <div class="phase-n"><span>PHASE 3</span><span>Weeks 5 to 8</span></div>
+            <h3>Assess and prioritize</h3>
+            <p>Score every system with Mosca's test and a likelihood and impact matrix, check against published deadlines, flag interim hardening and sort systems into migration waves.</p>
+            <div class="out"><b>Outputs:</b> current-state quantum risk assessment, migration waves, quick wins</div>
+          </div>
+          <div class="phase">
+            <div class="phase-n"><span>PHASE 4</span><span>Weeks 7 to 10</span></div>
+            <h3>Architect</h3>
+            <p>Crypto-agility target state across PKI, certificate lifecycle, key management and HSMs, TLS, VPN, SSH and code signing, including hybrid rules and fallback.</p>
+            <div class="out"><b>Outputs:</b> Technical Strategy and Implementation Case, security engineering designs, crypto policy and standard</div>
+          </div>
+          <div class="phase">
+            <div class="phase-n"><span>PHASE 5</span><span>Weeks 9 to 12</span></div>
+            <h3>Govern and procure</h3>
+            <p>The program charter content your PMO and executives need, vendor questions and scorecards, RFP-ready technical requirements and a risk-acceptance process for what cannot move in time.</p>
+            <div class="out"><b>Outputs:</b> Large Project Charter content (governance, workstreams, milestones, deliverables), procurement requirements, exception register</div>
+          </div>
+          <div class="phase">
+            <div class="phase-n"><span>PHASE 6</span><span>Weeks 11 to 12</span></div>
+            <h3>Rehearse and brief</h3>
+            <p>Test the plan against a fast-moving cryptographic break, then take the decisions, dates and funding ask to your executives and board.</p>
+            <div class="out"><b>Outputs:</b> tabletop after-action report, executive and board deck, 90-day plan</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DELIVERABLES + KIT -->
+    <section class="section alt" id="deliverables" aria-label="Deliverables and consulting kit">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">What you receive</div>
+          <h2>Deliverables you can hand to a program office, an auditor or a board</h2>
+        </div>
+        <div class="split">
+          <div class="panel reveal">
+            <h3>Program deliverables</h3>
+            <p class="sub">Delivered in editable Office formats, with a summary PDF per phase.</p>
+            <ul class="tick">
+              <li>Documented current-state quantum risk assessment across your environments</li>
+              <li>Cryptographic Bill of Materials (CBOM) mapped to CycloneDX, with discovery coverage report</li>
+              <li>PQC program scope, objectives, technical capabilities, dependencies and implementation roadmap</li>
+              <li>PQC Technical Strategy and Implementation Case for executive decision-making</li>
+              <li>Large Project Charter engineering content: governance, workstreams, milestones and deliverables</li>
+              <li>Crypto-agility capability definitions and security engineering designs</li>
+              <li>PQC technology procurement requirements and vendor evaluation criteria, ready for RFP use</li>
+              <li>Cryptographic policy and standard, plus a risk-acceptance and exception process</li>
+              <li>Cryptographic compromise response and emergency certificate or key replacement playbook</li>
+              <li>Tabletop exercise after-action report and an executive and board briefing deck</li>
+            </ul>
+          </div>
+          <div class="panel reveal" data-delay="1">
+            <h3>The Laurelshield PQC Consulting Kit</h3>
+            <p class="sub">The templates we work from. Free on GitHub under CC BY 4.0, adapted from the PQC Migration Kit by Anshu Gupta.</p>
+            <ul class="kit-list">
+              <li><span class="n">01</span><span><b>CBOM Template</b>: 53 fields per cryptographic instance</span></li>
+              <li><span class="n">02</span><span><b>Discovery Coverage Checklist</b>: where crypto hides and how to find it</span></li>
+              <li><span class="n">03</span><span><b>Vendor Briefing Checklist</b>: 88 questions, 18 domains, scorecard</span></li>
+              <li><span class="n">04</span><span><b>Migration Project Plan</b>: 79 tasks, gates, RACI, KPIs, budget</span></li>
+              <li><span class="n">05</span><span><b>Quantum Risk Worksheet</b>: Mosca's test and migration waves</span></li>
+              <li><span class="n">06</span><span><b>Exception Register</b>: compensating controls and expiry</span></li>
+              <li><span class="n">07</span><span><b>Crypto Policy and Standard</b>: approved algorithms and rules</span></li>
+              <li><span class="n">08</span><span><b>Tabletop Exercise</b>: Operation Shattered Curve, two editions</span></li>
+              <li><span class="n">09</span><span><b>Executive and Board Deck</b>: 16 slides with speaker notes</span></li>
+            </ul>
+            <div style="margin-top:22px;"><a class="btn btn-outline btn-sm" href="https://github.com/Lawrence44r/pqc-migration-kit" target="_blank" rel="noopener"><i data-lucide="github" style="width:16px;height:16px;"></i> View the kit on GitHub</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODELS & PRICING -->
+    <section class="section" id="models" aria-label="Engagement models, duration and pricing">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Engagement models, duration and cost</div>
+          <h2>Start where you are. Every model has a fixed scope, a fixed duration and a written price.</h2>
+          <p>Prices are in US dollars and are guideposts for typical scope. Your fixed fee is set in the proposal after a scoping call.</p>
+        </div>
+        <div class="grid g4">
+          <div class="model reveal">
+            <span class="badge">Start here</span>
+            <h3>PQC Executive Briefing &amp; Tabletop</h3>
+            <div class="dur">2 WEEKS · FIXED FEE</div>
+            <div class="price">$9,500</div>
+            <div class="price-note">USD, flat</div>
+            <ul class="tick">
+              <li>90-minute executive briefing tailored to your sector and region</li>
+              <li>Facilitated 4-hour tabletop exercise (8 to 15 players)</li>
+              <li>After-action report within 2 weeks of the exercise</li>
+              <li>90-day action plan and board-ready briefing deck</li>
+            </ul>
+            <div class="best"><b>Best for:</b> boards and executives who need a funding decision, or teams just starting out.</div>
+            <a href="#engage" class="btn btn-outline btn-sm" data-model="PQC Executive Briefing and Tabletop">Scope this</a>
+          </div>
+          <div class="model reveal" data-delay="1">
+            <span class="badge">Most requested</span>
+            <h3>PQC Readiness Assessment</h3>
+            <div class="dur">6 WEEKS · FIXED FEE</div>
+            <div class="price">$38,000 to $65,000</div>
+            <div class="price-note">USD, by scope</div>
+            <ul class="tick">
+              <li>Scoping, governance and deadline map</li>
+              <li>Cryptographic discovery and CBOM for up to 3 in-scope environments or business units</li>
+              <li>Independent quantum risk scoring and migration waves</li>
+              <li>Vendor readiness sweep of up to 25 critical vendors</li>
+              <li>Findings readout and executive briefing</li>
+            </ul>
+            <div class="best"><b>Best for:</b> organizations that need an evidence-based starting position before committing budget.</div>
+            <a href="#engage" class="btn btn-outline btn-sm" data-model="PQC Readiness Assessment">Scope this</a>
+          </div>
+          <div class="model featured reveal" data-delay="2">
+            <span class="badge">Full program</span>
+            <h3>PQC Roadmap &amp; Architecture</h3>
+            <div class="dur">12 WEEKS · FIXED FEE</div>
+            <div class="price">$95,000 to $165,000</div>
+            <div class="price-note">USD, by scope</div>
+            <ul class="tick">
+              <li>Everything in the Readiness Assessment, with its fee credited if this is signed within 60 days of the readout</li>
+              <li>Technical Strategy and Implementation Case</li>
+              <li>Crypto-agility target-state architecture and engineering designs</li>
+              <li>Large Project Charter content: governance, workstreams, milestones, deliverables</li>
+              <li>Policy and standard, procurement requirements, exception process</li>
+              <li>Tabletop exercise and board briefing</li>
+            </ul>
+            <div class="best"><b>Best for:</b> enterprises and public-sector bodies that must stand up a department-wide program.</div>
+            <a href="#engage" class="btn btn-primary btn-sm" data-model="PQC Roadmap and Architecture">Scope this</a>
+          </div>
+          <div class="model reveal" data-delay="3">
+            <span class="badge">Ongoing</span>
+            <h3>PQC Program Partner</h3>
+            <div class="dur">6 TO 12 MONTHS · MONTHLY RETAINER</div>
+            <div class="price">$18,000 to $32,000 <small>/ month</small></div>
+            <div class="price-note">USD, 6-month minimum</div>
+            <ul class="tick">
+              <li>Fractional technical lead for the PQC program</li>
+              <li>Migration wave oversight and steering committee support</li>
+              <li>Vendor attestation and roadmap reviews</li>
+              <li>Quarterly executive and board reporting, annual tabletop</li>
+              <li>Standards and regional-requirements watch</li>
+              <li>Priority advice during a cryptographic compromise</li>
+            </ul>
+            <div class="best"><b>Best for:</b> programs in execution that need senior technical authority without a full-time hire.</div>
+            <a href="#engage" class="btn btn-outline btn-sm" data-model="PQC Program Partner">Scope this</a>
+          </div>
+        </div>
+        <p class="fine"><strong>What is not in the price:</strong> pre-approved travel and expenses (billed at cost; none for remote delivery), applicable taxes, third-party tooling or licences you choose to buy, and remediation or implementation work. <strong>Time and materials</strong> is available for extensions and add-ons at US$1,800 to US$2,400 per day. Canadian clients are invoiced in Canadian dollars at the exchange rate on the proposal date.</p>
+      </div>
+    </section>
+
+    <!-- RULES OF ENGAGEMENT -->
+    <section class="section alt" id="rules" aria-label="Rules of engagement">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Rules of engagement</div>
+          <h2>Written down before we start, so nobody is surprised halfway through</h2>
+          <p>These terms apply to every model and are restated in your statement of work. The master agreement governs if there is a conflict.</p>
+        </div>
+        <div class="rules reveal">
+          <div class="rule"><div class="id">ROE-01</div><h3>Eligibility and intake</h3><p>Built for enterprises, regulated industries, government suppliers and public-sector bodies. A free 30-minute scoping call comes first, then a mutual NDA, then a statement of work under a master services agreement. Smaller organizations can start with the Executive Briefing.</p></div>
+          <div class="rule"><div class="id">ROE-02</div><h3>Written authorization and scope</h3><p>Work starts only after a signed SOW that names the environments, business units, sites and systems in scope. Anything not named is out of scope. Changes go through a written change order that states the effect on price and timeline.</p></div>
+          <div class="rule"><div class="id">ROE-03</div><h3>Advisory, assessment and design only</h3><p>We do not exploit, attack, perform cryptanalysis, load-test or change production systems. Discovery uses read-only or passive methods you authorize, inside agreed windows and with named system owners informed.</p></div>
+          <div class="rule"><div class="id">ROE-04</div><h3>No custody of keys or secrets</h3><p>We record identifiers, algorithms and locations, never private keys, passwords, tokens or production data. Evidence lives in a repository you approve, with access limited to named Laurelshield staff and deleted within 30 days of close unless you ask us to keep it.</p></div>
+          <div class="rule"><div class="id">ROE-05</div><h3>Independence and vendor neutrality</h3><p>We do not resell PQC products or take commissions, referral fees or sponsorship from vendors. Any vendor relationship that could affect a recommendation is disclosed in writing before you rely on it.</p></div>
+          <div class="rule"><div class="id">ROE-06</div><h3>Client responsibilities</h3><p>An executive sponsor and a named technical lead. Access to systems, tools and documents within 5 business days of kickoff, about 4 to 6 hours a week from subject-matter experts, and decisions within 5 business days. Delays beyond 10 business days can move the delivery dates.</p></div>
+          <div class="rule"><div class="id">ROE-07</div><h3>Governance and cadence</h3><p>Kickoff, weekly 30-minute status, a steering checkpoint at each phase gate, and a shared RAID log. One named Laurelshield engagement lead is your single point of contact.</p></div>
+          <div class="rule"><div class="id">ROE-08</div><h3>Acceptance</h3><p>You have 10 business days to review each deliverable. One consolidated round of revisions is included. A deliverable not rejected in writing within 10 business days is accepted.</p></div>
+          <div class="rule"><div class="id">ROE-09</div><h3>Fees and payment</h3><p>Fixed-fee engagements: 40% at signature, 30% at the midpoint milestone, 30% on final acceptance. Retainers are billed monthly in advance. Net 30. US and global clients pay in USD, Canadian clients in CAD. Applicable taxes, such as GST, HST, PST or QST, are added where required.</p></div>
+          <div class="rule"><div class="id">ROE-10</div><h3>Confidentiality and ownership</h3><p>Mutual NDA before any information is exchanged. You own the deliverables written for you. Laurelshield keeps its pre-existing methods and templates, including the open-source consulting kit, which stay under their CC BY 4.0 attribution terms.</p></div>
+          <div class="rule"><div class="id">ROE-11</div><h3>Screening and clearances</h3><p>Background checks, personnel screening and public-sector clearance requirements are identified at intake and written into the SOW. Allow lead time where a clearance or onboarding process applies.</p></div>
+          <div class="rule"><div class="id">ROE-12</div><h3>Export controls and sanctions</h3><p>We do not provide services to sanctioned parties or jurisdictions, and we follow Canadian and US export-control rules for cryptographic information. International clients complete a standard due-diligence check before the SOW is signed.</p></div>
+          <div class="rule"><div class="id">ROE-13</div><h3>Findings that cannot wait</h3><p>If we see signs of an active compromise or a critical exposure, we tell your named contact within 4 hours of confirming it, by phone, and follow up in writing.</p></div>
+          <div class="rule"><div class="id">ROE-14</div><h3>Limits of the work</h3><p>Our reports are technical and planning advice, not legal advice, a compliance attestation, or a guarantee that a system is quantum-safe. Standards and dates change, so we verify them against primary sources at kickoff and again at each readout.</p></div>
+          <div class="rule"><div class="id">ROE-15</div><h3>Pause and termination</h3><p>Either party can end an engagement on 30 days' written notice. You pay for work performed to the date of termination and any committed, non-cancellable costs. Deliverables completed to that date are handed over.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGIONS -->
+    <section class="section" id="regions" aria-label="Open to US, Canada and global clients">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Open to US, Canadian and global clients</div>
+          <h2>One method, mapped to the rules where you operate</h2>
+          <p>Delivery is remote-first from Calgary, Alberta and Philadelphia, Pennsylvania, with on-site workshops by arrangement. We map the same discovery and scoring method to the regional timelines that bind you.</p>
+        </div>
+        <div class="grid g3">
+          <div class="region reveal">
+            <div class="flag">US</div>
+            <h3>United States</h3>
+            <dl>
+              <dt>Delivery</dt><dd>Philadelphia, PA (Eastern) and remote</dd>
+              <dt>Currency</dt><dd>USD</dd>
+              <dt>Mapped to</dt><dd>NIST FIPS 203, 204 and 205; NIST IR 8547 transition timeline; NSA CNSA 2.0; federal PQC migration direction for agencies and their contractors</dd>
+              <dt>Typical clients</dt><dd>Federal suppliers, financial services, healthcare, energy and utilities, SaaS and cloud</dd>
+            </dl>
+          </div>
+          <div class="region reveal" data-delay="1">
+            <div class="flag">CA</div>
+            <h3>Canada</h3>
+            <dl>
+              <dt>Delivery</dt><dd>Calgary, AB (Mountain) and remote</dd>
+              <dt>Currency</dt><dd>CAD, plus GST, HST, PST or QST where applicable</dd>
+              <dt>Mapped to</dt><dd>Canadian Centre for Cyber Security guidance and the Government of Canada PQC migration roadmap; OSFI technology and cyber risk expectations; PIPEDA and provincial privacy law; data residency in Canada on request</dd>
+              <dt>Typical clients</dt><dd>Federal, provincial and municipal bodies, banks and insurers, energy, telecom, healthcare</dd>
+            </dl>
+          </div>
+          <div class="region reveal" data-delay="2">
+            <div class="flag">GLOBAL</div>
+            <h3>Global</h3>
+            <dl>
+              <dt>Delivery</dt><dd>Remote-first, English, with working-hours overlap agreed per engagement</dd>
+              <dt>Currency</dt><dd>USD. Client handles local withholding or VAT where required</dd>
+              <dt>Mapped to</dt><dd>EU coordinated PQC transition roadmap; UK NCSC migration timelines; Australia ASD guidance; other national authorities on request</dd>
+              <dt>Typical clients</dt><dd>Multinationals, regulated groups with North American operations, technology vendors</dd>
+            </dl>
+          </div>
+        </div>
+        <div class="section-head reveal" style="margin:56px auto 28px;">
+          <div class="kicker">Who it is for</div>
+        </div>
+        <div class="chips reveal">
+          <span class="chip"><i data-lucide="landmark"></i> Financial services</span>
+          <span class="chip"><i data-lucide="heart-pulse"></i> Healthcare</span>
+          <span class="chip"><i data-lucide="zap"></i> Energy and utilities</span>
+          <span class="chip"><i data-lucide="radio-tower"></i> Telecommunications</span>
+          <span class="chip"><i data-lucide="shield"></i> Defence and government suppliers</span>
+          <span class="chip"><i data-lucide="building-2"></i> Public sector</span>
+          <span class="chip"><i data-lucide="cloud"></i> SaaS and cloud providers</span>
+          <span class="chip"><i data-lucide="factory"></i> Manufacturing and OT</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section alt" id="faq" aria-label="Frequently asked questions">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Questions</div>
+          <h2>Frequently asked questions</h2>
+        </div>
+        <div class="faq reveal">
+          <div class="faq-item"><button class="faq-q" type="button">How is this different from your cyber insurance readiness work?</button><div class="faq-a"><p>The cyber insurance readiness services on our home page are priced and scoped for owner-operated Canadian businesses. The PQC Readiness Program is a separate enterprise offering with its own scope, pricing, team and rules of engagement, delivered to organizations in the US, Canada and worldwide.</p></div></div>
+          <div class="faq-item"><button class="faq-q" type="button">Do we need to finish discovery before we can plan?</button><div class="faq-a"><p>No. Discovery and planning overlap. We start from what you already know, run discovery in priority order and let the findings sharpen the plan. The Executive Briefing and Tabletop works even before any inventory exists.</p></div></div>
+          <div class="faq-item"><button class="faq-q" type="button">Will you recommend specific vendors or products?</button><div class="faq-a"><p>We write vendor-neutral technical requirements and evaluation criteria, and we score vendor answers against them. We do not resell products or accept vendor commissions, so a recommendation is based on fit to your requirements, not on who pays us.</p></div></div>
+          <div class="faq-item"><button class="faq-q" type="button">Do you do the migration itself?</button><div class="faq-a"><p>The Readiness Program produces the strategy, designs, requirements and governance for the migration, and the Program Partner model keeps senior oversight in place while your teams and vendors implement. Hands-on remediation and engineering are scoped separately or handled by your teams and integrators.</p></div></div>
+          <div class="faq-item"><button class="faq-q" type="button">What do you need from us in the first two weeks?</button><div class="faq-a"><p>An executive sponsor, a named technical lead, a list of in-scope environments, and access to existing inventories such as certificate management, CMDB, key management and architecture documents. We give you a one-page request list at kickoff.</p></div></div>
+          <div class="faq-item"><button class="faq-q" type="button">Can you work under our security and data-residency requirements?</button><div class="faq-a"><p>Yes. We work in a repository you approve, never take custody of keys or secrets, and can keep Canadian data in Canada on request. Screening and clearance requirements are identified at intake and written into the SOW.</p></div></div>
+          <div class="faq-item"><button class="faq-q" type="button">Is the consulting kit really free?</button><div class="faq-a"><p>Yes. The nine templates are free to use, share and adapt under the Creative Commons Attribution 4.0 license, as long as you credit the original author, Anshu Gupta. Laurelshield's edition adds its branding and is credited accordingly. The value of an engagement is applying the kit to your environment and defending the results.</p></div></div>
+          <div class="faq-item"><button class="faq-q" type="button">How long until we can start?</button><div class="faq-a"><p>After the scoping call we send a proposal within 5 business days. Once the NDA, master agreement and SOW are signed, kickoff is usually within 2 to 4 weeks, depending on team availability and any screening requirements.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGAGE -->
+    <section class="section" id="engage" aria-label="Request a scoping call">
+      <div class="container">
+        <div class="engage">
+          <div class="reveal">
+            <div class="kicker">Request a scoping call</div>
+            <h2>Tell us about your environment. We reply within one business day.</h2>
+            <p>A free 30-minute call to confirm fit, scope and region. No obligation, no sales deck.</p>
+            <ol class="steps">
+              <li><b>Scoping call</b> (30 minutes, free): goals, environment, deadlines and region.</li>
+              <li><b>Proposal</b> within 5 business days: fixed scope, duration, fee and named team.</li>
+              <li><b>NDA, MSA and SOW</b>, then kickoff within 2 to 4 weeks.</li>
+            </ol>
+            <div class="detail"><i data-lucide="mail"></i> contact@laurelshield.com</div>
+            <div class="detail"><i data-lucide="phone"></i> +1 (403) 966-8833</div>
+            <div class="detail"><i data-lucide="map-pin"></i> Calgary, Alberta · Philadelphia, Pennsylvania · Remote worldwide</div>
+            <div style="margin-top:22px;"><a class="btn btn-outline btn-sm" href="/downloads/Laurelshield-PQC-Readiness-Program-Profile.pdf" download><i data-lucide="file-down" style="width:16px;height:16px;"></i> Program Profile (PDF)</a></div>
+          </div>
+          <div class="reveal" data-delay="1">
+            <form id="pqc-form" novalidate>
+              <div class="row">
+                <div class="fg"><label for="f-name">Full name *</label><input id="f-name" name="name" type="text" autocomplete="name" required><span class="err" id="e-name"></span></div>
+                <div class="fg"><label for="f-email">Work email *</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err" id="e-email"></span></div>
+              </div>
+              <div class="row">
+                <div class="fg"><label for="f-company">Organization *</label><input id="f-company" name="company" type="text" autocomplete="organization" required><span class="err" id="e-company"></span></div>
+                <div class="fg"><label for="f-role">Your role</label><input id="f-role" name="role" type="text" autocomplete="organization-title" placeholder="CISO, Head of Security, PMO lead"></div>
+              </div>
+              <div class="row">
+                <div class="fg"><label for="f-region">Region *</label>
+                  <select id="f-region" name="region" required>
+                    <option value="">Select a region...</option>
+                    <option>United States</option>
+                    <option>Canada</option>
+                    <option>Global (outside the US and Canada)</option>
+                  </select><span class="err" id="e-region"></span></div>
+                <div class="fg"><label for="f-size">Organization size</label>
+                  <select id="f-size" name="size">
+                    <option value="">Select...</option>
+                    <option>Under 250 employees</option>
+                    <option>250 to 999</option>
+                    <option>1,000 to 4,999</option>
+                    <option>5,000 or more</option>
+                    <option>Public sector body</option>
+                  </select></div>
+              </div>
+              <div class="row">
+                <div class="fg"><label for="f-model">Engagement of interest</label>
+                  <select id="f-model" name="model">
+                    <option value="Not sure yet">Not sure yet</option>
+                    <option value="PQC Executive Briefing and Tabletop">Executive Briefing &amp; Tabletop (2 weeks)</option>
+                    <option value="PQC Readiness Assessment">Readiness Assessment (6 weeks)</option>
+                    <option value="PQC Roadmap and Architecture">Roadmap &amp; Architecture (12 weeks)</option>
+                    <option value="PQC Program Partner">Program Partner (6 to 12 months)</option>
+                  </select></div>
+                <div class="fg"><label for="f-timeline">Timeline</label>
+                  <select id="f-timeline" name="timeline">
+                    <option>Exploring</option>
+                    <option>Start within 30 days</option>
+                    <option>Start within 90 days</option>
+                    <option>Planning for next fiscal year</option>
+                  </select></div>
+              </div>
+              <div class="fg"><label for="f-msg">What are you trying to achieve? *</label><textarea id="f-msg" name="message" maxlength="600" required placeholder="Drivers, deadlines, systems or business units in scope, and any regulatory or procurement constraints."></textarea><span class="err" id="e-msg"></span></div>
+              <p class="consent">By sending this you agree that Laurelshield may contact you about this inquiry. We do not sell your information. See the <a href="/privacy-policy.html">Privacy Policy</a>. Please do not include keys, passwords or confidential system details.</p>
+              <div class="form-fail" id="form-fail" role="alert">Something went wrong. Please try again or email contact@laurelshield.com.</div>
+              <button type="submit" class="btn btn-primary" id="f-submit" style="width:100%;"><i data-lucide="send" style="width:18px;height:18px;"></i> Request a scoping call</button>
+            </form>
+            <div class="form-ok" id="form-ok" role="status">
+              <i data-lucide="check-circle" style="width:48px;height:48px;color:#16C60C;margin:0 auto;"></i>
+              <h3>Request received</h3>
+              <p>Thank you. We will reply within one business day to schedule your scoping call.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="/images/laurelshield-logo.png" alt="Laurelshield">
+          <p>Independent cybersecurity consulting from Calgary, Alberta and Philadelphia, Pennsylvania. The PQC Readiness Program serves enterprises and public-sector organizations in the United States, Canada and worldwide.</p>
+        </div>
+        <div>
+          <h4>PQC Program</h4>
+          <ul>
+            <li><a href="#program">Program phases</a></li>
+            <li><a href="#models">Models &amp; pricing</a></li>
+            <li><a href="#rules">Rules of engagement</a></li>
+            <li><a href="#regions">US · Canada · Global</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/downloads/Laurelshield-PQC-Readiness-Program-Profile.pdf" download>Program profile (PDF)</a></li>
+            <li><a href="https://github.com/Lawrence44r/pqc-migration-kit" target="_blank" rel="noopener">Consulting kit (GitHub)</a></li>
+            <li><a href="/">Cyber insurance readiness</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:contact@laurelshield.com">contact@laurelshield.com</a></li>
+            <li><a href="tel:+14039668833">+1 (403) 966-8833</a></li>
+            <li><a href="#engage" style="color:var(--accent);font-weight:600;">Request a scoping call &rarr;</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Laurelshield. All rights reserved. Consulting kit adapted from the PQC Migration Kit by Anshu Gupta, CC BY 4.0.</span>
+        <span><a href="/privacy-policy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="/responsible-disclosure.html">Responsible Disclosure</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Mobile nav
+      var burger = document.getElementById('hamburger'), links = document.getElementById('nav-links');
+      burger.addEventListener('click', function () {
+        var open = links.classList.toggle('open');
+        burger.classList.toggle('active', open);
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      links.addEventListener('click', function (e) { if (e.target.closest('a')) { links.classList.remove('open'); burger.classList.remove('active'); burger.setAttribute('aria-expanded', 'false'); } });
+
+      // FAQ accordion
+      document.querySelectorAll('.faq-q').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.parentElement, ans = item.querySelector('.faq-a'), was = item.classList.contains('open');
+          document.querySelectorAll('.faq-item.open').forEach(function (i) { i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight = '0'; });
+          if (!was) { item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+        });
+      });
+
+      // Scroll reveal
+      var items = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('revealed'); io.unobserve(e.target); } }); }, { threshold: 0.08 });
+        items.forEach(function (el) { io.observe(el); });
+      } else { items.forEach(function (el) { el.classList.add('revealed'); }); }
+
+      // Model buttons pre-select the form
+      document.querySelectorAll('[data-model]').forEach(function (a) {
+        a.addEventListener('click', function () { document.getElementById('f-model').value = a.getAttribute('data-model'); });
+      });
+
+      // Form
+      var form = document.getElementById('pqc-form'), ok = document.getElementById('form-ok'), fail = document.getElementById('form-fail'), btn = document.getElementById('f-submit');
+      function setErr(id, msg) { document.getElementById(id).textContent = msg || ''; }
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var v = function (n) { return (form.elements[n].value || '').trim(); };
+        var bad = false;
+        setErr('e-name'); setErr('e-email'); setErr('e-company'); setErr('e-region'); setErr('e-msg'); fail.style.display = 'none';
+        if (!v('name')) { setErr('e-name', 'Please enter your name.'); bad = true; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) { setErr('e-email', 'Please enter a valid email.'); bad = true; }
+        if (!v('company')) { setErr('e-company', 'Please enter your organization.'); bad = true; }
+        if (!v('region')) { setErr('e-region', 'Please choose a region.'); bad = true; }
+        if (v('message').length < 10) { setErr('e-msg', 'Please tell us a little more (10+ characters).'); bad = true; }
+        if (bad) return;
+        var summary = 'Region: ' + v('region') + ' | Role: ' + (v('role') || 'n/a') + ' | Size: ' + (v('size') || 'n/a') + ' | Timeline: ' + v('timeline') + '\n' + v('message');
+        btn.disabled = true;
+        fetch('/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: v('name'), email: v('email'), company: v('company'),
+            service: 'PQC Readiness Program (Enterprise): ' + v('model'),
+            urgency: v('timeline'), message: summary
+          })
+        }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.success !== false, j: j }; }); })
+          .then(function (res) {
+            if (res.ok) { form.style.display = 'none'; ok.style.display = 'block'; if (window.lucide) lucide.createIcons(); }
+            else { fail.textContent = (res.j && res.j.message) || fail.textContent; fail.style.display = 'block'; btn.disabled = false; }
+          })
+          .catch(function () { fail.style.display = 'block'; btn.disabled = false; });
+      });
+
+      document.addEventListener('DOMContentLoaded', function () { if (window.lucide) lucide.createIcons(); });
+      window.addEventListener('load', function () { if (window.lucide) lucide.createIcons(); });
+    })();
+  </script>
+</body>
+</html>

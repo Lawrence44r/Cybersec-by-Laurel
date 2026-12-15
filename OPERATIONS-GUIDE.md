@@ -1178,3 +1178,21 @@ netstat -ano | findstr :3000
 | White | `#FFFFFF` | Primary text, headings |
 | Light Grey | `#B0B0B0` | Secondary text |
 | Dark Grey | `#707070` | Muted text |
+
+---
+
+## Appendix A. Enterprise offering: PQC Readiness Program (added December 2026)
+
+A separate enterprise service (US, Canada and global clients), kept apart from the SME cyber insurance readiness offering.
+
+| Item | Where |
+|---|---|
+| Offering page | `public/pqc-readiness.html` (self-contained CSS and JS; same design tokens as `index.html`) |
+| Homepage entry | `#enterprise-pqc` section in `public/index.html`, "Enterprise PQC" nav link, footer link, and a "PQC Readiness Program (Enterprise)" option in the contact form's Service Interest select |
+| Program profile PDF | `public/downloads/Laurelshield-PQC-Readiness-Program-Profile.pdf` (10 pages, US Letter). Source HTML lives outside the repo in `PQC Consultant\Profile PDF Source\profile.html`; regenerate with Edge headless `--print-to-pdf --no-pdf-header-footer` |
+| Sitemap | `public/sitemap.xml` has entries for the page and the PDF |
+| Inquiry form | Posts JSON to the existing `POST /contact` endpoint. Region, role, organization size and timeline are folded into `message`; the selected engagement goes into `service` (prefixed `PQC Readiness Program (Enterprise):`). No server change was needed |
+
+**Pricing and terms** are in three places that must be kept in step: the `#models` section of `pqc-readiness.html` (and its JSON-LD `hasOfferCatalog`), the `#enterprise-pqc` cards in `index.html`, and the profile PDF (page 6 and rules of engagement on page 7). Prices are USD guideposts; Canadian clients are invoiced in CAD.
+
+**CSP note:** `script-src-attr 'none'` (helmet default) blocks inline `onclick` handlers. The new page uses `addEventListener` only.
