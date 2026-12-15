@@ -1189,7 +1189,7 @@ A separate enterprise service (US, Canada and global clients), kept apart from t
 |---|---|
 | Offering page | `public/pqc-readiness.html` (self-contained CSS and JS; same design tokens as `index.html`) |
 | Homepage entry | `#enterprise-pqc` section in `public/index.html`, "Enterprise PQC" nav link, footer link, and a "PQC Readiness Program (Enterprise)" option in the contact form's Service Interest select |
-| Program profile PDF | `public/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.1.pdf` (10 pages, US Letter). Source HTML lives outside the repo in `PQC Consultant\Profile PDF Source\profile.html`; regenerate with Edge headless `--print-to-pdf --no-pdf-header-footer` |
+| Program profile PDF | `public/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.2.pdf` (10 pages, US Letter). Source HTML lives outside the repo in `PQC Consultant\Profile PDF Source\profile.html`; regenerate with Edge headless `--print-to-pdf --no-pdf-header-footer` |
 | Sitemap | `public/sitemap.xml` has entries for the page and the PDF |
 | Inquiry form | Posts JSON to the existing `POST /contact` endpoint. Region, role, organization size and timeline are folded into `message`; the selected engagement goes into `service` (prefixed `PQC Readiness Program (Enterprise):`). No server change was needed |
 
