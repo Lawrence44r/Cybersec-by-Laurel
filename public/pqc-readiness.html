@@ -91,7 +91,7 @@
     .navbar nav { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
     .nav-brand img { height: 58px; width: auto; }
     .nav-links { display: flex; align-items: center; gap: 6px; }
-    .nav-links a { color: #fff; font-size: 14px; font-weight: 500; padding: 8px 12px 5px; border-bottom: 3px solid transparent; }
+    .nav-links a { color: #fff; font-size: 14px; font-weight: 500; padding: 8px 10px 5px; border-bottom: 3px solid transparent; white-space: nowrap; }
     .nav-links a:hover, .nav-links a.active { border-bottom-color: var(--accent); color: #fff; }
     .nav-links a.nav-cta { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; margin-left: 6px; background: #fff; color: var(--accent); font-size: 14px; font-weight: 600; white-space: nowrap; border-bottom: none; }
     .nav-links a.nav-cta:hover { background: #F3F2F1; color: var(--accent); }
@@ -100,7 +100,7 @@
     .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
     .hamburger.active span:nth-child(2) { opacity: 0; }
     .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
-    @media (max-width: 1024px) {
+    @media (max-width: 1280px) {
       .hamburger { display: flex; z-index: 1001; }
       .nav-links { position: fixed; top: 0; right: -100%; width: 290px; height: 100vh; flex-direction: column; align-items: stretch; gap: 4px; background: #050508; padding: 110px 24px 40px; border-left: 1px solid var(--border); transition: right 300ms var(--ease); }
       .nav-links.open { right: 0; }
@@ -280,10 +280,11 @@
         <li><a href="#overview">Overview</a></li>
         <li><a href="#program">Program</a></li>
         <li><a href="#models">Models &amp; Pricing</a></li>
-        <li><a href="#rules">Rules of Engagement</a></li>
-        <li><a href="#regions">US · Canada · Global</a></li>
+        <li><a href="#rules">Rules</a></li>
+        <li><a href="#regions">Regions</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="/">Home</a></li>
+        <li><a href="/#cia">Cyber Insurability</a></li>
+        <li><a href="/#assessments">Assessments</a></li>
         <li><a href="#engage" class="nav-cta">Request a Scoping Call</a></li>
       </ul>
     </nav>
@@ -294,7 +295,7 @@
     <!-- HERO -->
     <section class="hero" id="overview" aria-label="PQC Readiness Program overview">
       <div class="container">
-        <div class="eyebrow"><span class="dot"></span> ENTERPRISE OFFERING &nbsp;·&nbsp; UNITED STATES &nbsp;·&nbsp; CANADA &nbsp;·&nbsp; GLOBAL</div>
+        <div class="eyebrow"><span class="dot"></span> OFFERING 01 &nbsp;·&nbsp; ENTERPRISE &nbsp;·&nbsp; UNITED STATES &nbsp;·&nbsp; CANADA &nbsp;·&nbsp; GLOBAL</div>
         <h1>The <em>PQC Readiness Program</em>: know your cryptography, prove your plan, migrate on schedule.</h1>
         <p class="lead">A fixed-scope program for enterprises and public-sector organizations moving to a <strong>crypto-agile, quantum-resistant security posture</strong>. We inventory the cryptography you actually run, rank the quantum risk, design the target state, write the strategy and procurement requirements, and brief your board. <strong>Independent and vendor-neutral.</strong> We do not resell PQC products.</p>
         <div class="hero-ctas">
@@ -603,7 +604,7 @@
           <h2>Frequently asked questions</h2>
         </div>
         <div class="faq reveal">
-          <div class="faq-item"><button class="faq-q" type="button">How is this different from your cyber insurance readiness work?</button><div class="faq-a"><p>The cyber insurance readiness services on our home page are priced and scoped for owner-operated Canadian businesses. The PQC Readiness Program is a separate enterprise offering with its own scope, pricing, team and rules of engagement, delivered to organizations in the US, Canada and worldwide.</p></div></div>
+          <div class="faq-item"><button class="faq-q" type="button">How is this different from Cyber Insurability Assurance?</button><div class="faq-a"><p>Cyber Insurability Assurance (Offering 02 on our home page) is priced and scoped for owner-operated Canadian businesses preparing for cyber insurance. The PQC Readiness Program (Offering 01) is a separate enterprise offering with its own scope, pricing, team and rules of engagement, delivered to organizations in the US, Canada and worldwide. Our other cybersecurity assessments are listed on the home page.</p></div></div>
           <div class="faq-item"><button class="faq-q" type="button">Do we need to finish discovery before we can plan?</button><div class="faq-a"><p>No. Discovery and planning overlap. We start from what you already know, run discovery in priority order and let the findings sharpen the plan. The Executive Briefing and Tabletop works even before any inventory exists.</p></div></div>
           <div class="faq-item"><button class="faq-q" type="button">Will you recommend specific vendors or products?</button><div class="faq-a"><p>We write vendor-neutral technical requirements and evaluation criteria, and we score vendor answers against them. We do not resell products or accept vendor commissions, so a recommendation is based on fit to your requirements, not on who pays us.</p></div></div>
           <div class="faq-item"><button class="faq-q" type="button">Do you do the migration itself?</button><div class="faq-a"><p>The Readiness Program produces the strategy, designs, requirements and governance for the migration, and the Program Partner model keeps senior oversight in place while your teams and vendors implement. Hands-on remediation and engineering are scoped separately or handled by your teams and integrators.</p></div></div>
@@ -715,7 +716,8 @@
           <ul>
             <li><a href="/downloads/Laurelshield-PQC-Readiness-Program-Profile.pdf" download>Program profile (PDF)</a></li>
             <li><a href="https://github.com/Lawrence44r/pqc-migration-kit" target="_blank" rel="noopener">Consulting kit (GitHub)</a></li>
-            <li><a href="/">Cyber insurance readiness</a></li>
+            <li><a href="/#cia">Offering 02: Cyber Insurability Assurance</a></li>
+            <li><a href="/#assessments">All cybersecurity assessments</a></li>
           </ul>
         </div>
         <div>
