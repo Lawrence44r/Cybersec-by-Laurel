@@ -202,3 +202,10 @@ test('the new program PDF is served and the old one is gone', async () => {
   assert.equal(ok.status, 200); assert.match(ok.headers.get('content-type'), /pdf/);
   assert.equal((await fetch(base + '/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.3.pdf')).status, 404);
 });
+
+test('the scrolling keyword bands are gone', async () => {
+  const html = await (await fetch(base + '/')).text();
+  assert.ok(!/class="ticker/.test(html));
+  const css = await (await fetch(base + '/css/motion.css')).text();
+  assert.ok(!/ticker/.test(css));
+});

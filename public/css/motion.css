@@ -1,6 +1,6 @@
 /* =====================================================================
    Laurelshield motion and interaction layer
-   Kinetic headlines, keyword bands, click-to-view pricing, hover zoom and the pointer glow on cards.
+   Kinetic headlines, click-to-view pricing, hover zoom and the pointer glow on cards.
    Loaded after photos.css. Everything here has a reduced-motion fallback at the bottom.
    ===================================================================== */
 
@@ -64,22 +64,6 @@
 }
 .section-header.revealed .section-title::after, .section-head.revealed h2::after { transform: scaleX(1); }
 
-/* ---------- Kinetic keyword bands ---------- */
-.ticker {
-  overflow: hidden; background: #05030A; border-top: 1px solid rgba(176, 38, 255, 0.35); border-bottom: 1px solid rgba(176, 38, 255, 0.35); padding: 18px 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-}
-.ticker-track { display: flex; align-items: center; width: max-content; animation: ticker-move 55s linear infinite; }
-.ticker:hover .ticker-track { animation-play-state: paused; }
-.ticker-rev .ticker-track { animation-direction: reverse; animation-duration: 65s; }
-.ticker-track span {
-  padding: 0 0.45em; font-size: clamp(17px, 2.6vw, 34px); line-height: 1.1; font-weight: 800; letter-spacing: -0.5px; text-transform: uppercase; white-space: nowrap;
-  color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.55); transition: color 0.4s, -webkit-text-stroke-color 0.4s;
-}
-.ticker-track span:hover { color: #FFFFFF; -webkit-text-stroke-color: #FFFFFF; }
-.ticker-track i { flex: 0 0 auto; width: 7px; height: 7px; margin: 0 0.5em; background: #B026FF; transform: rotate(45deg); box-shadow: 0 0 9px rgba(176, 38, 255, 0.8); }
-@keyframes ticker-move { to { transform: translateX(-50%); } }
-
 /* ---------- Hover zoom: cards, tiles, photographs, buttons, navigation ---------- */
 .has-glow { position: relative; isolation: isolate; }
 .spot-glow {
@@ -122,7 +106,6 @@
 
 /* ---------- Reduced motion and touch ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .ticker-track { animation: none; transform: none; }
   .js-split .wi { opacity: 1; transform: none; transition: none; }
   .stmt-h .stmt-line { transform: none !important; }
   .hero-content.wide .hero-headline { animation: none; }
@@ -133,6 +116,6 @@
   .btn-primary::after { display: none; }
 }
 @media (hover: none) { .spot-glow { display: none; } }
-@media (max-width: 700px) { .ticker { padding: 14px 0; } .pg-bar { justify-content: center; } }
+@media (max-width: 700px) { .pg-bar { justify-content: center; } }
 
 .card-ph .chip-n { text-transform: uppercase; }
