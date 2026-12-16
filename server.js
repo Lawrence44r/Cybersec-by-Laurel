@@ -3,7 +3,10 @@ const express = require('express');
 const path = require('path');
 const crypto = require('crypto');
 const helmet = require('helmet');
-const rateLimit = require('express-rate-limit');
+const net = require('net');
+const rateLimitLib = require('express-rate-limit');
+const rateLimit = rateLimitLib.rateLimit || rateLimitLib;
+const { ipKeyGenerator } = rateLimitLib;
 const validator = require('validator');
 const { Resend } = require('resend');
 const Stripe = require('stripe');
@@ -11,9 +14,35 @@ const Stripe = require('stripe');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// This site runs behind Render's proxy (and Cloudflare). Without this, every visitor appears to come from
+// the proxy's address, so the rate limiters below would treat all visitors as one person and block everyone
+// after a handful of submissions. Express also needs it to see https (used for Stripe return URLs).
+// TRUST_PROXY_HOPS is the number of proxies in front of the app; 1 is right for Render.
+app.set('trust proxy', Number.parseInt(process.env.TRUST_PROXY_HOPS || '1', 10));
+
 // Email configuration
-const EMAIL_TO = 'lawrence44r@gmail.com';
-const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+// EMAIL_TO: where lead notifications go. Set it in Render's environment. The fallback below keeps today's
+// behaviour until you do; remove it once EMAIL_TO is set, so no address is stored in the code.
+const EMAIL_TO = process.env.EMAIL_TO || 'lawrence44r@gmail.com';
+// MAIL_FROM: the sender. onboarding@resend.dev is Resend's TEST sender and only delivers to the Resend
+// account owner. After you verify laurelshield.com in Resend, set MAIL_FROM, e.g. Laurelshield <hello@laurelshield.com>.
+const MAIL_FROM = process.env.MAIL_FROM || 'Laurelshield <onboarding@resend.dev>';
+const MAIL_IS_SANDBOX = /@resend\.dev>?$/i.test(MAIL_FROM);
+const resendClient = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+// `resend.emails.send(...)` is used by the older flows below. It fills in the sender and, unlike the raw client,
+// logs the error Resend returns (the raw client returns { error } instead of throwing, which used to go unnoticed).
+const resend = resendClient && {
+  emails: {
+    async send(msg) {
+      const result = await resendClient.emails.send({ from: MAIL_FROM, ...msg });
+      if (result && result.error) console.error(`[mail] send failed (${result.error.name || 'error'}): ${result.error.message} | subject="${msg.subject}"`);
+      return result;
+    },
+  },
+};
+if (!process.env.EMAIL_TO) console.warn('[config] EMAIL_TO is not set; using the built-in fallback address. Set EMAIL_TO in your environment.');
+if (resend && MAIL_IS_SANDBOX) console.warn('[config] MAIL_FROM is Resend\'s test sender: it only delivers to the Resend account owner, so visitors will not receive email. Verify your domain in Resend and set MAIL_FROM.');
+if (!resend) console.warn('[config] RESEND_API_KEY is not set: no email can be sent.');
 
 // Billing configuration (Agentic Automation Architecture, Part V). Inert
 // until configured -- /billing/checkout and /billing/webhook check for this
@@ -35,7 +64,7 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", "'unsafe-inline'", "https://unpkg.com"],
+      scriptSrc: ["'self'", "'unsafe-inline'"],
       styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
       fontSrc: ["'self'", "https://fonts.gstatic.com"],
       imgSrc: ["'self'", "data:", "blob:", "https:"],
@@ -44,14 +73,64 @@ app.use(helmet({
   },
 }));
 
-// Rate limiting for contact form - 5 submissions per IP per 15 minutes
-const contactLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 5,
-  message: { success: false, message: 'Too many submissions. Please try again in 15 minutes.' },
-  standardHeaders: true,
-  legacyHeaders: false,
-});
+// ---------------------------------------------------------------------------------------------
+// Visitor identity for rate limiting. Cloudflare always sets CF-Connecting-IP and overwrites any value a
+// client sends, so it is the most reliable source; otherwise use the address Express derived through
+// `trust proxy`. ipKeyGenerator groups IPv6 addresses by /56 so one person cannot dodge the limit.
+function visitorKey(req) {
+  const cf = req.get('cf-connecting-ip');
+  const ip = cf && net.isIP(cf) ? cf : req.ip;
+  return ipKeyGenerator(ip || '0.0.0.0');
+}
+function limiter(limit, message) {
+  return rateLimit({ windowMs: 15 * 60 * 1000, limit, message, standardHeaders: true, legacyHeaders: false, keyGenerator: visitorKey });
+}
+
+// ---------------------------------------------------------------------------------------------
+// Sending mail. Returns { ok } and never throws, and logs the reason when Resend refuses a message.
+async function sendMail({ to, subject, html, replyTo }) {
+  if (!resendClient) {
+    console.error(`[mail] not sent, RESEND_API_KEY is not configured | subject="${subject}"`);
+    return { ok: false, reason: 'not_configured' };
+  }
+  try {
+    const msg = { from: MAIL_FROM, to, subject, html };
+    if (replyTo) msg.replyTo = replyTo;
+    const { error } = await resendClient.emails.send(msg);
+    if (error) {
+      console.error(`[mail] send failed (${error.name || 'error'}): ${error.message} | subject="${subject}"`);
+      return { ok: false, reason: error.name || 'send_failed' };
+    }
+    return { ok: true };
+  } catch (err) {
+    console.error(`[mail] send threw: ${err.message} | subject="${subject}"`);
+    return { ok: false, reason: 'exception' };
+  }
+}
+
+// A lead that could not be emailed is written to the server log so it is never silently lost.
+function logUnsentLead(kind, data) {
+  console.error('[LEAD-UNSENT]', JSON.stringify({ kind, at: new Date().toISOString(), ...data }));
+}
+
+// Limits email sent TO visitors, so the forms cannot be used to spam an address or burn your sending quota:
+// at most 2 messages per address per hour and 60 per hour in total.
+const visitorMailLog = new Map();
+let globalMailLog = [];
+function canEmailVisitor(email, now = Date.now()) {
+  const hour = 3600 * 1000;
+  globalMailLog = globalMailLog.filter((t) => now - t < hour);
+  if (globalMailLog.length >= 60) return false;
+  const key = String(email).toLowerCase();
+  const recent = (visitorMailLog.get(key) || []).filter((t) => now - t < hour);
+  if (recent.length >= 2) { visitorMailLog.set(key, recent); return false; }
+  recent.push(now); visitorMailLog.set(key, recent); globalMailLog.push(now);
+  if (visitorMailLog.size > 5000) for (const [k, v] of visitorMailLog) if (!v.some((t) => now - t < hour)) visitorMailLog.delete(k);
+  return true;
+}
+
+// Rate limiting for contact form - 5 submissions per visitor per 15 minutes
+const contactLimiter = limiter(5, { success: false, message: 'Too many submissions. Please try again in 15 minutes.' });
 
 // Stripe webhook needs the raw request body for signature verification, so
 // it must be registered -- with its own raw-body middleware -- BEFORE the
@@ -61,6 +140,13 @@ app.post('/billing/webhook', express.raw({ type: 'application/json' }), handleBi
 // Body parsers
 app.use(express.json({ limit: '100kb' }));
 app.use(express.urlencoded({ extended: true, limit: '100kb' }));
+
+// security.txt (RFC 9116). express.static ignores dot-folders, so serve this one explicitly.
+app.get('/.well-known/security.txt', (req, res) => {
+  res.type('text/plain; charset=utf-8');
+  res.set('Cache-Control', 'public, max-age=86400');
+  res.sendFile(path.join(__dirname, 'public', '.well-known', 'security.txt'), { dotfiles: 'allow' });
+});
 
 // SEO: Cache static assets aggressively, HTML short-cache for freshness
 app.use(express.static(path.join(__dirname, 'public'), {
@@ -82,8 +168,7 @@ app.use((req, res, next) => {
   if (req.path === '/' || req.path === '/index.html') {
     res.setHeader('Link', [
       '<https://fonts.googleapis.com>; rel=preconnect',
-      '<https://fonts.gstatic.com>; rel=preconnect; crossorigin',
-      '<https://unpkg.com>; rel=preconnect'
+      '<https://fonts.gstatic.com>; rel=preconnect; crossorigin'
     ].join(', '));
   }
   next();
@@ -107,7 +192,12 @@ function validateContact(data) {
 // Contact form endpoint
 app.post('/contact', contactLimiter, async (req, res) => {
   try {
-    const data = req.body;
+    const data = req.body || {};
+    // Spam trap: the form has a hidden field that people never fill in. If it has a value, it was a bot.
+    // Answer as if it worked so the bot learns nothing, and send nothing.
+    if (typeof data.hp_url === 'string' && data.hp_url.trim() !== '') {
+      return res.json({ success: true, message: 'Thank you! We\'ll respond within 24 hours.' });
+    }
     const errors = validateContact(data);
     if (errors.length > 0) {
       return res.status(400).json({ success: false, message: errors.join('. ') });
@@ -115,14 +205,22 @@ app.post('/contact', contactLimiter, async (req, res) => {
 
     const clean = {};
     for (const key of Object.keys(data)) {
+      if (key === 'hp_url') continue;
       clean[key] = sanitize(data[key]);
     }
 
     console.log(`[${new Date().toISOString()}] Contact inquiry from: ${clean.name} (${clean.email})`);
+
+    // Tell the owner first. If that fails, say so instead of pretending it worked.
+    const delivered = await sendContactEmail(clean);
+    if (!delivered.ok) {
+      logUnsentLead('contact', clean);
+      return res.status(503).json({ success: false, message: 'Sorry, we could not deliver your message just now. Please call +1 (403) 966-8833, or try again in a few minutes.' });
+    }
     res.json({ success: true, message: 'Thank you! We\'ll respond within 24 hours.' });
 
-    // Send email notification (non-blocking)
-    sendContactEmail(clean);
+    // Acknowledge the visitor (best effort; limited per address)
+    if (canEmailVisitor(clean.email)) sendContactAutoReply(clean);
   } catch (err) {
     console.error(`[${new Date().toISOString()}] Error processing contact:`, err.message);
     res.status(500).json({ success: false, message: 'Something went wrong. Please try again.' });
@@ -145,53 +243,37 @@ async function sendContactEmail(clean) {
     <hr style="margin:20px 0;border:none;border-top:1px solid #ddd;">
     <p style="color:#999;font-size:12px;">Laurelshield website contact form</p>
   `;
+  return sendMail({
+    to: EMAIL_TO,
+    subject: `New Inquiry: ${clean.name} — ${clean.service || 'General'}`,
+    html,
+    replyTo: clean.email, // so "Reply" goes to the visitor, not to the sender address
+  });
+}
 
-  if (!resend) {
-    console.log(`[${new Date().toISOString()}] Email skipped (no RESEND_API_KEY configured)`);
-    return;
-  }
-  try {
-    await resend.emails.send({
-      from: 'Laurelshield <onboarding@resend.dev>',
-      to: EMAIL_TO,
-      subject: `New Inquiry: ${clean.name} — ${clean.service || 'General'}`,
-      html,
-    });
-    console.log(`[${new Date().toISOString()}] Email notification sent for: ${clean.name}`);
-  } catch (err) {
-    console.error(`[${new Date().toISOString()}] Failed to send email:`, err.message);
-  }
+async function sendContactAutoReply(clean) {
+  const html = `
+    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;max-width:600px;margin:0 auto;background:#000000;color:#FFFFFF;padding:32px;">
+      <h1 style="color:#B026FF;margin:0 0 4px 0;">Laurelshield</h1>
+      <p style="color:#A3A3A3;margin:0 0 24px 0;">Independent cybersecurity. Evidence, not assurances.</p>
+      <p style="color:#FFFFFF;">Hi ${clean.name},</p>
+      <p style="color:#D6D6D6;line-height:1.7;">Thank you for getting in touch${clean.service ? ' about <strong>' + clean.service + '</strong>' : ''}. We have received your message and will reply within one business day.</p>
+      <p style="color:#D6D6D6;line-height:1.7;">While you wait, two free tools you can use right now:</p>
+      <ul style="color:#D6D6D6;line-height:1.9;">
+        <li><a href="https://security.laurelshield.com/?utm_source=email&utm_medium=autoreply&utm_campaign=contact#quiz" style="color:#D58BFF;">Free 2-minute Insurability Snapshot</a></li>
+        <li><a href="https://security.laurelshield.com/ai-security-assessment.html?utm_source=email&utm_medium=autoreply&utm_campaign=contact" style="color:#D58BFF;">Free AI Security Assessment</a></li>
+      </ul>
+      <p style="color:#D6D6D6;line-height:1.7;">Prefer to talk? Call +1 (403) 966-8833.</p>
+      <p style="color:#A3A3A3;font-size:12px;margin-top:24px;text-align:center;">Laurelshield | Calgary, Alberta, Canada | Philadelphia, Pennsylvania | security.laurelshield.com</p>
+    </div>`;
+  return sendMail({ to: clean.email, subject: 'We received your message: Laurelshield', html });
 }
 
 // Quiz report email endpoint
-const quizLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 10, message: { error: 'Too many requests' } });
+const quizLimiter = limiter(10, { error: 'Too many requests' });
 
-app.post('/quiz-report', quizLimiter, async (req, res) => {
-  try {
-    const { email, category, score, maxScore } = req.body;
-    if (!email || !validator.isEmail(email)) {
-      return res.status(400).json({ error: 'Valid email is required' });
-    }
-    const safeEmail = sanitize(email);
-    const safeCat = sanitize(category || 'Unknown');
-    const safeScore = parseInt(score) || 0;
-    const safeMax = parseInt(maxScore) || 28;
-    const pct = Math.round((safeScore / safeMax) * 100);
-
-    // Send report to the lead's email
-    if (resend) {
-      const nextSteps = safeScore <= 11
-        ? { lead: 'Your evidence probably wouldn\'t survive underwriting scrutiny today.', items: '<li>Book an urgent Pilot Snapshot ($295) to find the most critical gaps this week</li><li>Prioritize MFA and backup evidence first -- these are what carriers check hardest</li><li>Get a dated incident-response plan in place before your next renewal</li>' }
-        : safeScore <= 17
-        ? { lead: 'You have some controls in place, but the evidence to prove them is incomplete.', items: '<li>Book a Pilot Snapshot ($295) for a same-day pass through your highest-impact controls</li><li>A Core Readiness Assessment can score all 40 controls and tell you exactly what to prioritize</li><li>Start assembling proof artifacts now, before your renewal is due</li>' }
-        : safeScore <= 23
-        ? { lead: 'Good foundation. The gaps left are specific evidence gaps, not missing controls.', items: '<li>A Core Readiness Assessment will score your Evidence Confidence Level across all 40 controls</li><li>An Evidence Package can get your proof artifacts broker-submission-ready</li><li>Move from "we probably have that" to a documented package</li>' }
-        : { lead: 'Strong control posture. The remaining work is mostly keeping evidence current.', items: '<li>A Continuous Assurance Retainer keeps your evidence current between renewals</li><li>Avoid rebuilding your case from zero every year</li><li>Talk to us about what ongoing drift monitoring would look like for your business</li>' };
-      await resend.emails.send({
-        from: 'Laurelshield <onboarding@resend.dev>',
-        to: safeEmail,
-        subject: `Your Insurability Snapshot: ${safeCat} (${pct}%)`,
-        html: `
+function quizReportHtml(safeCat, safeScore, safeMax, pct, nextSteps) {
+  return `
           <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;max-width:600px;margin:0 auto;background:#000000;color:#FFFFFF;padding:32px;border-radius:0;">
             <h1 style="color:#0078D4;margin-bottom:4px;">Laurelshield</h1>
             <p style="color:#A3A3A3;margin-bottom:24px;">Cyber Insurance Readiness -- Insurability Snapshot Results</p>
@@ -212,22 +294,45 @@ app.post('/quiz-report', quizLimiter, async (req, res) => {
             </div>
             <p style="color:#A3A3A3;font-size:12px;margin-top:24px;text-align:center;">Laurelshield | Calgary, Alberta, Canada | security.laurelshield.com</p>
           </div>
-        `
-      });
-    }
+        `;
+}
 
-    // Notify the consultant about the new lead
-    if (resend) {
-      await resend.emails.send({
-        from: 'Laurelshield <onboarding@resend.dev>',
-        to: EMAIL_TO,
-        subject: `[Quiz Lead] ${safeEmail} scored ${safeCat} (${pct}%)`,
-        html: `<p><strong>New quiz lead:</strong></p><ul><li>Email: ${safeEmail}</li><li>Score: ${safeScore}/${safeMax} (${pct}%)</li><li>Category: ${safeCat}</li><li>Time: ${new Date().toISOString()}</li></ul>`
-      });
+app.post('/quiz-report', quizLimiter, async (req, res) => {
+  try {
+    const { email, category, score, maxScore } = req.body || {};
+    if (!email || !validator.isEmail(email)) {
+      return res.status(400).json({ error: 'Valid email is required' });
+    }
+    const safeEmail = sanitize(email);
+    const safeCat = sanitize(category || 'Unknown');
+    const safeScore = parseInt(score) || 0;
+    const safeMax = parseInt(maxScore) || 28;
+    const pct = Math.round((safeScore / safeMax) * 100);
+
+    // Tell the owner first so the lead is never lost
+    const owner = await sendMail({
+      to: EMAIL_TO,
+      subject: `[Quiz Lead] ${safeEmail} scored ${safeCat} (${pct}%)`,
+      html: `<p><strong>New quiz lead:</strong></p><ul><li>Email: ${safeEmail}</li><li>Score: ${safeScore}/${safeMax} (${pct}%)</li><li>Category: ${safeCat}</li><li>Time: ${new Date().toISOString()}</li></ul>`,
+      replyTo: safeEmail,
+    });
+    if (!owner.ok) logUnsentLead('quiz', { email: safeEmail, category: safeCat, score: safeScore, max: safeMax });
+
+    // Then the visitor's report
+    let emailed = false;
+    if (canEmailVisitor(safeEmail)) {
+      const nextSteps = safeScore <= 11
+        ? { lead: 'Your evidence probably wouldn\'t survive underwriting scrutiny today.', items: '<li>Book an urgent Pilot Snapshot ($295) to find the most critical gaps this week</li><li>Prioritize MFA and backup evidence first -- these are what carriers check hardest</li><li>Get a dated incident-response plan in place before your next renewal</li>' }
+        : safeScore <= 17
+        ? { lead: 'You have some controls in place, but the evidence to prove them is incomplete.', items: '<li>Book a Pilot Snapshot ($295) for a same-day pass through your highest-impact controls</li><li>A Core Readiness Assessment can score all 40 controls and tell you exactly what to prioritize</li><li>Start assembling proof artifacts now, before your renewal is due</li>' }
+        : safeScore <= 23
+        ? { lead: 'Good foundation. The gaps left are specific evidence gaps, not missing controls.', items: '<li>A Core Readiness Assessment will score your Evidence Confidence Level across all 40 controls</li><li>An Evidence Package can get your proof artifacts broker-submission-ready</li><li>Move from "we probably have that" to a documented package</li>' }
+        : { lead: 'Strong control posture. The remaining work is mostly keeping evidence current.', items: '<li>A Continuous Assurance Retainer keeps your evidence current between renewals</li><li>Avoid rebuilding your case from zero every year</li><li>Talk to us about what ongoing drift monitoring would look like for your business</li>' };
+      emailed = (await sendMail({ to: safeEmail, subject: `Your Insurability Snapshot: ${safeCat} (${pct}%)`, html: quizReportHtml(safeCat, safeScore, safeMax, pct, nextSteps) })).ok;
     }
 
     console.log(`[${new Date().toISOString()}] Quiz lead: ${safeEmail} - ${safeCat} (${pct}%)`);
-    res.json({ success: true });
+    res.json({ success: true, emailed });
   } catch (err) {
     console.error(`[${new Date().toISOString()}] Quiz report error:`, err.message);
     res.status(500).json({ error: 'Server error' });
@@ -235,23 +340,9 @@ app.post('/quiz-report', quizLimiter, async (req, res) => {
 });
 
 // Subscribe / lead magnet endpoint
-const subscribeLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 5, message: { error: 'Too many requests' } });
+const subscribeLimiter = limiter(5, { error: 'Too many requests' });
 
-app.post('/subscribe', subscribeLimiter, async (req, res) => {
-  try {
-    const { email } = req.body;
-    if (!email || !validator.isEmail(email)) {
-      return res.status(400).json({ error: 'Valid email is required' });
-    }
-    const safeEmail = sanitize(email);
-
-    // Send lead magnet email
-    if (resend) {
-      await resend.emails.send({
-        from: 'Laurelshield <onboarding@resend.dev>',
-        to: safeEmail,
-        subject: 'Your Baseline Controls Checklist -- Laurelshield',
-        html: `
+const CHECKLIST_HTML = `
           <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;max-width:600px;margin:0 auto;background:#000000;color:#FFFFFF;padding:32px;border-radius:0;">
             <h1 style="color:#0078D4;margin-bottom:4px;">Laurelshield</h1>
             <p style="color:#A3A3A3;margin-bottom:24px;">Your baseline controls checklist is ready.</p>
@@ -275,22 +366,36 @@ app.post('/subscribe', subscribeLimiter, async (req, res) => {
             </div>
             <p style="color:#A3A3A3;font-size:12px;margin-top:24px;text-align:center;">Laurelshield | Calgary, Alberta, Canada | security.laurelshield.com</p>
           </div>
-        `
-      });
+        `;
+
+app.post('/subscribe', subscribeLimiter, async (req, res) => {
+  try {
+    const { email } = req.body || {};
+    if (!email || !validator.isEmail(email)) {
+      return res.status(400).json({ error: 'Valid email is required' });
+    }
+    const safeEmail = sanitize(email);
+
+    // Tell the owner first so the lead is never lost
+    const owner = await sendMail({
+      to: EMAIL_TO,
+      subject: `[New Subscriber] ${safeEmail}`,
+      html: `<p>New email subscriber from exit-intent popup:</p><ul><li>Email: ${safeEmail}</li><li>Time: ${new Date().toISOString()}</li><li>Lead magnet: Baseline Controls Checklist</li></ul>`,
+      replyTo: safeEmail,
+    });
+    if (!owner.ok) logUnsentLead('subscribe', { email: safeEmail });
+
+    let emailed = false;
+    if (canEmailVisitor(safeEmail)) {
+      emailed = (await sendMail({ to: safeEmail, subject: 'Your Baseline Controls Checklist -- Laurelshield', html: CHECKLIST_HTML })).ok;
     }
 
-    // Notify consultant
-    if (resend) {
-      await resend.emails.send({
-        from: 'Laurelshield <onboarding@resend.dev>',
-        to: EMAIL_TO,
-        subject: `[New Subscriber] ${safeEmail}`,
-        html: `<p>New email subscriber from exit-intent popup:</p><ul><li>Email: ${safeEmail}</li><li>Time: ${new Date().toISOString()}</li><li>Lead magnet: Baseline Controls Checklist</li></ul>`
-      });
+    if (!owner.ok && !emailed) {
+      // Nothing worked: do not tell the visitor it did.
+      return res.status(503).json({ error: 'We could not process that just now. Please try again later or use the contact form.' });
     }
-
-    console.log(`[${new Date().toISOString()}] New subscriber: ${safeEmail}`);
-    res.json({ success: true });
+    console.log(`[${new Date().toISOString()}] New subscriber: ${safeEmail}${emailed ? '' : ' (checklist not emailed)'}`);
+    res.json({ success: true, emailed });
   } catch (err) {
     console.error(`[${new Date().toISOString()}] Subscribe error:`, err.message);
     res.status(500).json({ error: 'Server error' });
@@ -305,7 +410,7 @@ app.post('/subscribe', subscribeLimiter, async (req, res) => {
 // emails the full transcript to Lawrence regardless of outcome, implementing
 // the "every self-serve-originated lead gets a 48-hour personal follow-up"
 // rule (Part 0 of the architecture doc) even before billing exists.
-const conciergeLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 10, message: { error: 'Too many requests' } });
+const conciergeLimiter = limiter(10, { error: 'Too many requests' });
 
 app.post('/concierge', conciergeLimiter, async (req, res) => {
   try {
@@ -357,21 +462,9 @@ async function sendConciergeEmail(safe, safeAnswers) {
     <p style="color:#999;font-size:12px;">Follow up within 48 hours per the Concierge Agent's handoff rule -- this lead has not been contacted by a human yet.</p>
   `;
 
-  if (!resend) {
-    console.log(`[${new Date().toISOString()}] Email skipped (no RESEND_API_KEY configured)`);
-    return;
-  }
-  try {
-    await resend.emails.send({
-      from: 'Laurelshield <onboarding@resend.dev>',
-      to: EMAIL_TO,
-      subject: `[Concierge Lead] ${safe.name} -- ${safe.outcome}`,
-      html,
-    });
-    console.log(`[${new Date().toISOString()}] Concierge email sent for: ${safe.name}`);
-  } catch (err) {
-    console.error(`[${new Date().toISOString()}] Failed to send concierge email:`, err.message);
-  }
+  const r = await sendMail({ to: EMAIL_TO, subject: `[Concierge Lead] ${safe.name} -- ${safe.outcome}`, html, replyTo: safe.email });
+  if (r.ok) console.log(`[${new Date().toISOString()}] Concierge email sent for: ${safe.name}`);
+  else logUnsentLead('concierge', { ...safe, answers: safeAnswers });
 }
 
 // ======================================================================
@@ -381,7 +474,7 @@ async function sendConciergeEmail(safe, safeAnswers) {
 // stay human-delivered per the Playbook's Part III. Code-complete but
 // inert (clean 503, never a crash) until STRIPE_SECRET_KEY etc. are set.
 // ======================================================================
-const billingLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 10, message: { error: 'Too many requests' } });
+const billingLimiter = limiter(10, { error: 'Too many requests' });
 
 app.post('/billing/checkout', billingLimiter, async (req, res) => {
   if (!stripe) return res.status(503).json({ error: 'billing_not_configured' });
@@ -488,8 +581,7 @@ async function sendWelcomeEmail({ email, companyName, tempPassword }) {
   }
   try {
     await resend.emails.send({
-      from: 'Laurelshield <onboarding@resend.dev>',
-      to: email,
+            to: email,
       subject: 'Your Laurelshield Passport Platform account is ready',
       html: `
         <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;max-width:600px;margin:0 auto;background:#000000;color:#FFFFFF;padding:32px;">
@@ -514,8 +606,7 @@ async function sendAlreadyRegisteredEmail(email) {
   if (!resend) return;
   try {
     await resend.emails.send({
-      from: 'Laurelshield <onboarding@resend.dev>',
-      to: email,
+            to: email,
       subject: 'Your Laurelshield subscription is active',
       html: `<p>Thanks for subscribing -- your payment was received. It looks like you already have a Laurelshield account under this email, so log in as usual rather than using a new password.</p>`,
     });
@@ -528,8 +619,7 @@ async function sendNewSubscriberNotification({ email, companyName, tier, orgId }
   if (!resend) return;
   try {
     await resend.emails.send({
-      from: 'Laurelshield <onboarding@resend.dev>',
-      to: EMAIL_TO,
+            to: EMAIL_TO,
       subject: `[New Subscriber] ${companyName} -- ${tier} retainer`,
       html: `<p>New Continuous Assurance subscriber, provisioned automatically:</p><ul><li>Company: ${companyName}</li><li>Email: ${email}</li><li>Tier: ${tier}</li><li>Org ID: ${orgId}</li><li>Time: ${new Date().toISOString()}</li></ul><p>Their first passport is flagged pending human verification -- review it within 48 hours.</p>`,
     });
@@ -539,7 +629,7 @@ async function sendNewSubscriberNotification({ email, companyName, tier, orgId }
 }
 
 // Product inquiry endpoint
-const productInquiryLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 10, message: { error: 'Too many requests' } });
+const productInquiryLimiter = limiter(10, { error: 'Too many requests' });
 
 app.post('/product-inquiry', productInquiryLimiter, async (req, res) => {
   try {
@@ -554,8 +644,7 @@ app.post('/product-inquiry', productInquiryLimiter, async (req, res) => {
     // Notify consultant about product interest
     if (resend) {
       await resend.emails.send({
-        from: 'Laurelshield <onboarding@resend.dev>',
-        to: EMAIL_TO,
+                to: EMAIL_TO,
         subject: `[Product Interest] ${safeProduct} — ${safeTier} tier`,
         html: `
           <h2 style="color:#FF4500;">New Product Interest</h2>
@@ -570,8 +659,7 @@ app.post('/product-inquiry', productInquiryLimiter, async (req, res) => {
 
       // Send confirmation to buyer
       await resend.emails.send({
-        from: 'Laurelshield <onboarding@resend.dev>',
-        to: safeEmail,
+                to: safeEmail,
         subject: `Thanks for your interest in ${safeProduct} — Laurelshield`,
         html: `
           <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#0A0A0A;color:#fff;padding:32px;border-radius:12px;">
@@ -611,8 +699,7 @@ app.post('/product-lead', productInquiryLimiter, async (req, res) => {
     if (resend) {
       // Send results to user
       await resend.emails.send({
-        from: 'Laurelshield <onboarding@resend.dev>',
-        to: safeEmail,
+                to: safeEmail,
         subject: `Your ${safeTool} Results — Laurelshield`,
         html: `
           <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#0A0A0A;color:#fff;padding:32px;border-radius:12px;">
@@ -630,8 +717,7 @@ app.post('/product-lead', productInquiryLimiter, async (req, res) => {
 
       // Notify consultant
       await resend.emails.send({
-        from: 'Laurelshield <onboarding@resend.dev>',
-        to: EMAIL_TO,
+                to: EMAIL_TO,
         subject: `[Product Lead] ${safeEmail} used ${safeTool}`,
         html: `<p><strong>New product lead:</strong></p><ul><li>Email: ${safeEmail}</li><li>Product: ${safeProduct}</li><li>Tool: ${safeTool}</li><li>Time: ${new Date().toISOString()}</li></ul>`
       });
@@ -655,8 +741,12 @@ app.use((req, res) => {
   res.status(404).sendFile(path.join(__dirname, 'public', '404.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`=== Laurelshield Website ===`);
-  console.log(`Server running at http://localhost:${PORT}`);
-  console.log(`Started: ${new Date().toISOString()}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`=== Laurelshield Website ===`);
+    console.log(`Server running at http://localhost:${PORT}`);
+    console.log(`Started: ${new Date().toISOString()}`);
+  });
+}
+
+module.exports = app;

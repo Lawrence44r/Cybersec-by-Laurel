@@ -63,7 +63,7 @@
   <link rel="preload" as="image" href="/images/photos/hero-pqc-1800.webp" imagesrcset="/images/photos/hero-pqc-800.webp 800w, /images/photos/hero-pqc-1800.webp 1800w" imagesizes="100vw" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+  <script src="/js/vendor/lucide-1.92.0.min.js" defer></script>
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -666,6 +666,7 @@
           </div>
           <div class="reveal" data-delay="1">
             <form id="pqc-form" novalidate>
+              <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"><label>Leave this field empty<input type="text" id="f-hp" name="hp_url" tabindex="-1" autocomplete="off"></label></div>
               <div class="row">
                 <div class="fg"><label for="f-name">Full name *</label><input id="f-name" name="name" type="text" autocomplete="name" required><span class="err" id="e-name"></span></div>
                 <div class="fg"><label for="f-email">Work email *</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err" id="e-email"></span></div>
@@ -821,7 +822,7 @@
           body: JSON.stringify({
             name: v('name'), email: v('email'), company: v('company'),
             service: 'PQC Readiness Program (Enterprise): ' + v('model'),
-            urgency: v('timeline'), message: summary
+            urgency: v('timeline'), message: summary, hp_url: v('hp_url')
           })
         }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.success !== false, j: j }; }); })
           .then(function (res) {

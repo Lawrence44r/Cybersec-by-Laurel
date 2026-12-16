@@ -76,10 +76,8 @@
   <!-- DNS Prefetch & Preconnect for faster loading (Core Web Vitals / SEO) -->
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-  <link rel="dns-prefetch" href="https://unpkg.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://unpkg.com" crossorigin>
 
   <!-- Preload critical assets -->
   <link rel="preload" as="image" href="/images/photos/hero-skyline-1800.webp" imagesrcset="/images/photos/hero-skyline-800.webp 800w, /images/photos/hero-skyline-1800.webp 1800w" imagesizes="100vw" fetchpriority="high">
@@ -1933,6 +1931,7 @@
           </div>
           <div class="reveal" data-delay="2">
             <form class="contact-form" id="contact-form" novalidate>
+              <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"><label>Leave this field empty<input type="text" id="hp-url" name="hp_url" tabindex="-1" autocomplete="off"></label></div>
               <div class="form-row">
                 <div class="form-group">
                   <label for="contact-name">Full Name *</label>
@@ -2086,7 +2085,7 @@
   </noscript>
 
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="/js/vendor/lucide-1.92.0.min.js"></script>
 
   <script>
   (function() {
@@ -2241,13 +2240,34 @@
         errEl.style.display = 'none';
         submitBtn.textContent = 'Sending...';
         submitBtn.disabled = true;
+        let emailed = true;
         try {
-          await fetch('/subscribe', {
+          const r = await fetch('/subscribe', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email })
           });
-        } catch(e) {}
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok) {
+            errEl.textContent = (j && j.error) || 'Something went wrong. Please try again.';
+            errEl.style.display = 'block';
+            submitBtn.textContent = 'Send Me the Checklist';
+            submitBtn.disabled = false;
+            return;
+          }
+          emailed = !(j && j.emailed === false);
+        } catch(e) {
+          errEl.textContent = 'Network problem. Please check your connection and try again.';
+          errEl.style.display = 'block';
+          submitBtn.textContent = 'Send Me the Checklist';
+          submitBtn.disabled = false;
+          return;
+        }
+        if (!emailed) {
+          const msgs = document.getElementById('exit-popup-success').querySelectorAll('p');
+          if (msgs[0]) msgs[0].textContent = 'Thanks, we have your request.';
+          if (msgs[1]) msgs[1].textContent = 'We will send your checklist shortly.';
+        }
         document.getElementById('exit-popup-form').style.display = 'none';
         document.getElementById('exit-popup-success').style.display = 'block';
         dismissBtn.style.display = 'none';
@@ -2578,7 +2598,8 @@
         phone: document.getElementById('contact-phone').value.trim(),
         service: document.getElementById('contact-service').value,
         urgency: document.getElementById('contact-urgency').value,
-        message: document.getElementById('contact-message').value.trim()
+        message: document.getElementById('contact-message').value.trim(),
+        hp_url: (document.getElementById('hp-url') || {}).value || ''
       };
 
       // Validate

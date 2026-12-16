@@ -1306,3 +1306,36 @@ Not used on purpose: photographs of people in Guy Fawkes or skull masks (they ti
 The site no longer presents Laurelshield as Canada-only. The old "Canadian-Focused, Not Global" card is now **"Global Focused"**: based in Calgary and Philadelphia, serving Canada, the US and worldwide. Reworded to match: the Offering 02 tags and audience lines, "Supporting Businesses Around the World", the contact details, the meta, JSON-LD and FAQ markup (area served is now Canada, United States and worldwide; currencies CAD and USD), the PQC page FAQ and the HIPAA page footer line.
 
 Left Canadian on purpose: Offering 02 prices are still shown in CAD; the Insurance Bureau of Canada poll and PIPEDA / Quebec Law 25 figures are Canadian facts (now introduced as examples, alongside GDPR and US breach-notification rules); the terms of service are governed by Alberta law; Calgary stays as the head-office address.
+
+
+---
+
+## Appendix E. Server hardening and email fixes (added December 2026)
+
+Found in the 16 December 2026 business-readiness audit and fixed in `server.js` and `public/`.
+
+| Change | Detail |
+|---|---|
+| **Per-visitor rate limits** | `app.set('trust proxy', 1)` (env `TRUST_PROXY_HOPS`) and a key based on Cloudflare's `CF-Connecting-IP`, falling back to the address Express derives. Before this, every visitor shared one counter, so five form attempts from anyone blocked everyone for 15 minutes. |
+| **Mail wrapper** | `sendMail()` returns `{ ok }`, never throws, and logs the reason Resend gives. Before, the code ignored Resend's `{ error }` result, so a rejected message was logged as sent. |
+| **Honest responses** | The contact form now notifies you *first*; if that fails it returns 503 with your phone number and writes the full lead to the log as `[LEAD-UNSENT] {...}`. `/subscribe` returns 503 if neither the owner notice nor the visitor email could be sent, and the popup shows an error instead of "Check your inbox!". |
+| **Auto-reply** | Contact submitters get an acknowledgement email. Owner notifications set `Reply-To` to the visitor. |
+| **Abuse limits** | At most 2 emails per address per hour and 60 per hour overall, to stop the forms being used to spam an address or burn the sending quota. |
+| **Spam trap** | A hidden `hp_url` field on both contact forms. If a bot fills it, the server answers "success" and sends nothing. |
+| **Sender and recipient settings** | `MAIL_FROM` and `EMAIL_TO` environment variables. Startup logs a warning while the test sender or the built-in fallback address is in use. |
+| **Icon script self-hosted** | `public/js/vendor/lucide-1.92.0.min.js` (ISC licence in `LICENSE-lucide.txt`), taken from the npm package and byte-identical to the CDN copy. `unpkg.com` is gone from every page, from the CSP and from the Link header. To upgrade, download the new version, rename the file with the new number and update the four page references. |
+| **security.txt** | `/.well-known/security.txt`, served by an explicit route (`express.static` hides dot-folders). **It expires 30 June 2027; renew the `Expires` line before then.** |
+| **Dependencies** | `npm audit fix`: 8 known vulnerabilities (1 critical in `proxy-addr`, 2 high) are now 0. |
+| **Tests** | `npm test` runs 20 tests against the real server with a mock of Resend's API. No email is sent. |
+
+### Environment variables to set in Render (Dashboard, Environment)
+
+| Variable | Value | Why |
+|---|---|---|
+| `RESEND_API_KEY` | your Resend key | Without it no email is sent and the contact form returns the "call us" error. |
+| `EMAIL_TO` | the address that should receive leads | Keeps the address out of the code. |
+| `MAIL_FROM` | `Laurelshield <hello@laurelshield.com>` | Only after `laurelshield.com` is verified in Resend. Until then leave it unset. |
+
+### Reading the logs
+Search the Render logs for `[LEAD-UNSENT]` (a lead that could not be emailed; contact the person from the details shown), `[mail] send failed` (Resend refused a message and why) and `[config]` (start-up warnings about missing settings).
+

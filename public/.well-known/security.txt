@@ -1,0 +1,7 @@
+# Security contact for security.laurelshield.com (RFC 9116)
+Contact: https://security.laurelshield.com/responsible-disclosure.html
+Contact: https://security.laurelshield.com/#contact
+Expires: 2027-06-30T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://security.laurelshield.com/.well-known/security.txt
+Policy: https://security.laurelshield.com/responsible-disclosure.html
