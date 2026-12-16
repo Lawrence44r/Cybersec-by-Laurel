@@ -167,3 +167,38 @@ test('every public page has the spam-trap field wired to the contact request', a
 test('health check still works', async () => {
   const res = await fetch(base + '/health'); assert.equal(res.status, 200); assert.equal((await res.json()).status, 'ok');
 });
+
+test('no page uses inline event handlers (the CSP blocks them, which silently breaks the buttons)', async () => {
+  for (const page of ['/', '/pqc-readiness.html', '/ai-security-assessment.html', '/hipaa-compliance.html']) {
+    const html = await (await fetch(base + page)).text();
+    assert.ok(!/\son(click|change|submit|input|keypress|load)\s*=/i.test(html.replace(/`[\s\S]*?`/g, '')), `${page} still has an inline handler`);
+  }
+  const js = await (await fetch(base + '/js/concierge.js')).text();
+  assert.ok(!/\son(click|change|submit)\s*=/.test(js));
+});
+
+test('offering numbers are gone from every page', async () => {
+  for (const page of ['/', '/pqc-readiness.html']) {
+    const html = await (await fetch(base + page)).text();
+    assert.ok(!/offering\s*0\d/i.test(html), `${page} still says Offering 0N`);
+    assert.ok(!/MODEL 0\d/.test(html), `${page} still says MODEL 0N`);
+  }
+});
+
+test('prices are behind a click: no amount appears outside a hidden price block', async () => {
+  for (const page of ['/', '/pqc-readiness.html']) {
+    const html = await (await fetch(base + page)).text();
+    const visible = html
+      .replace(/<script[\s\S]*?<\/script>/g, '')
+      .replace(/<span class="pg-val"[^>]*hidden[^>]*>[\s\S]*?<\/span>(?=<\/span>)/g, '')   // gated values
+      .replace(/<span class="pg-val" hidden>[\s\S]*?<\/span>/g, '');
+    const left = (visible.match(/(?:US)?\$\s?\d[\d,]{2,}/g) || []).filter((m) => !/100,000|10M/.test(m));
+    assert.deepEqual(left, [], `${page} shows a price without a click: ${left.join(', ')}`);
+  }
+});
+
+test('the new program PDF is served and the old one is gone', async () => {
+  const ok = await fetch(base + '/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.4.pdf');
+  assert.equal(ok.status, 200); assert.match(ok.headers.get('content-type'), /pdf/);
+  assert.equal((await fetch(base + '/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.3.pdf')).status, 404);
+});

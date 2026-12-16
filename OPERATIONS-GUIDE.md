@@ -1189,7 +1189,7 @@ A separate enterprise service (US, Canada and global clients), kept apart from t
 |---|---|
 | Offering page | `public/pqc-readiness.html` (self-contained CSS and JS; same design tokens as `index.html`) |
 | Homepage entry | `#enterprise-pqc` section in `public/index.html`, "Enterprise PQC" nav link, footer link, and a "PQC Readiness Program (Enterprise)" option in the contact form's Service Interest select |
-| Program profile PDF | `public/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.3.pdf` (10 pages, US Letter). Source HTML lives outside the repo in `PQC Consultant\Profile PDF Source\profile.html`; regenerate with Edge headless `--print-to-pdf --no-pdf-header-footer` |
+| Program profile PDF | `public/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.4.pdf` (10 pages, US Letter). Source HTML lives outside the repo in `PQC Consultant\Profile PDF Source\profile.html`; regenerate with Edge headless `--print-to-pdf --no-pdf-header-footer` |
 | Sitemap | `public/sitemap.xml` has entries for the page and the PDF |
 | Inquiry form | Posts JSON to the existing `POST /contact` endpoint. Region, role, organization size and timeline are folded into `message`; the selected engagement goes into `service` (prefixed `PQC Readiness Program (Enterprise):`). No server change was needed |
 
@@ -1339,3 +1339,16 @@ Found in the 16 December 2026 business-readiness audit and fixed in `server.js` 
 ### Reading the logs
 Search the Render logs for `[LEAD-UNSENT]` (a lead that could not be emailed; contact the person from the details shown), `[mail] send failed` (Resend refused a message and why) and `[config]` (start-up warnings about missing settings).
 
+
+---
+
+## Appendix F. Numbering removed, click-to-view pricing and motion (added December 2026)
+
+| Change | Detail |
+|---|---|
+| **No offering numbers** | "Offering 01/02/03", "Model 01 to 04" and the numbered footer list are gone from every page; labels now name the service (Post-Quantum, Cyber Insurability, Offensive Security). Step numbers in genuine sequences (program phases, the insurability journey, the quiz) remain. |
+| **Click-to-view pricing** | Prices on `index.html` and `pqc-readiness.html` sit behind a "View pricing" button (`.pg` markup: a `.pg-btn` plus a hidden `.pg-val`). "Reveal all pricing" bars open a whole section at once, and the "View pricing" banner button opens the pricing ladder. Free and quoted items stay visible. To add a gated price, copy any existing `.pg` block. **Prices remain in the program PDF and are still readable in the page source.** The search-engine FAQ data no longer lists amounts. |
+| **Program PDF** | Version 1.4 (`Laurelshield-PQC-Readiness-Program-Profile-v1.4.pdf`): prices kept; the word "Offering" removed from the cover, headers and fact table. v1.3 was removed. |
+| **Kinetic text** | `css/motion.css` and `js/motion.js`: headlines rise word by word, the "Break it before they do" lines drift sideways as you scroll, two slow keyword bands, a glow on the hero headline. All stop under reduced-motion settings. |
+| **Hover zoom** | Cards, tiles, buttons and navigation lift and zoom; photographs zoom toward the pointer; cards get a soft glow that follows the pointer. |
+| **Inline handlers fixed** | The CSP blocks inline `onclick`, which silently broke the quiz's "Skip, just show my results" and "Unlock Report" buttons, the Subscribe buttons and the "Get Started" buttons. They now use `data-` attributes and `addEventListener`. |

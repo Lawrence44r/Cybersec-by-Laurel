@@ -201,7 +201,7 @@
         "name": "How much does a readiness assessment cost?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A Pilot Snapshot is a flat $295 CAD same-day pass through your highest-impact controls. A full Core Readiness Assessment runs $1,995-$2,995. An Evidence Package with broker submission support runs $2,995-$4,995. A Continuous Assurance Retainer to keep evidence current between renewals runs $299-$999/month."
+          "text": "A Pilot Snapshot is a flat-fee, same-day pass through your highest-impact controls. A Core Readiness Assessment scores your evidence across 40 controls. An Evidence Package adds broker submission support, and a Continuous Assurance Retainer keeps evidence current between renewals. Pricing for each is shown on the website."
         }
       },
       {
@@ -1169,6 +1169,7 @@
     @media (max-width: 700px) { .fp::before { background: rgba(4,2,10,0.82); } .fp { min-height: 380px; } .stmt { padding: 80px 0; } .off-grid { grid-template-columns: 1fr; } }
   </style>
   <link rel="stylesheet" href="/css/photos.css?v=1">
+  <link rel="stylesheet" href="/css/motion.css?v=1">
 </head>
 <body itemscope itemtype="https://schema.org/WebPage">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -1236,25 +1237,25 @@
         <p class="hero-subtitle" style="-webkit-text-fill-color:#FFFFFF;background:none;color:#FFFFFF;"><strong>Three offerings and a full line of cybersecurity assessments.</strong> Post-quantum readiness, cyber insurability assurance, and penetration testing for agentic AI and the enterprise. We verify, document and prove. Independent by design: we don't sell insurance and we don't resell security products.</p>
         <div class="ofr-tiles">
           <article class="ofr-tile ofr-1" data-slide="1">
-            <div><span class="ofr-tag ofr-tag-solid">Offering 01</span></div>
+            <div><span class="ofr-tag ofr-tag-solid">Post-Quantum</span></div>
             <h2>Enterprise PQC Readiness Program</h2>
             <div class="ofr-for">Enterprises &amp; public sector &middot; US &middot; Canada &middot; Global</div>
             <p class="ofr-blurb">Discover your cryptography, rank the quantum risk, design a crypto-agile target state and brief your board. Fixed scope, written rules of engagement.</p>
-            <div class="ofr-meta"><strong>2 weeks to 12 months</strong> &middot; from <strong>US$9,500</strong></div>
+            <div class="ofr-meta"><strong>2 weeks to 12 months</strong> &middot; <span class="pg pg-inline" data-pg><button type="button" class="pg-btn" aria-expanded="false"><i data-lucide="eye"></i><span>View pricing</span></button><span class="pg-val" hidden>from <strong>US$9,500</strong></span></span></div>
             <a href="/pqc-readiness.html" class="btn btn-primary" style="background:#B026FF;color:#FFFFFF;border:2px solid #B026FF;font-weight:700;">Explore the PQC Program <i data-lucide="arrow-right" style="width:18px;height:18px;"></i></a>
-            <a href="/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.3.pdf" class="ofr-link" download>Download the program profile (PDF)</a>
+            <a href="/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.4.pdf" class="ofr-link" download>Download the program profile (PDF)</a>
           </article>
           <article class="ofr-tile ofr-2" data-slide="2">
-            <div><span class="ofr-tag ofr-tag-solid">Offering 02</span></div>
+            <div><span class="ofr-tag ofr-tag-solid">Cyber Insurability</span></div>
             <h2>Cyber Insurability Assurance</h2>
             <div class="ofr-for">Owner-operated businesses &middot; Canada &middot; US &middot; Global</div>
             <p class="ofr-blurb">A questionnaire is not evidence. We verify the controls behind your cyber insurance application and document the proof before your broker submits it.</p>
-            <div class="ofr-meta">From <strong>$295 CAD</strong> &middot; Pilot Snapshot</div>
+            <div class="ofr-meta"><strong>Free</strong> Insurability Snapshot &middot; <span class="pg pg-inline" data-pg><button type="button" class="pg-btn" aria-expanded="false"><i data-lucide="eye"></i><span>View pricing</span></button><span class="pg-val" hidden>Pilot Snapshot from <strong>$295 CAD</strong></span></span></div>
             <a href="#cia" class="btn btn-primary" style="background:#B026FF;color:#FFFFFF;border:2px solid #B026FF;font-weight:700;">Explore Insurability Assurance <i data-lucide="arrow-down" style="width:18px;height:18px;"></i></a>
             <a href="#quiz" class="ofr-link">Take the free Insurability Snapshot</a>
           </article>
           <article class="ofr-tile ofr-3" data-slide="3">
-            <div><span class="ofr-tag ofr-tag-solid">Offering 03</span></div>
+            <div><span class="ofr-tag ofr-tag-solid">Offensive Security</span></div>
             <h2>Penetration Testing &amp; Offensive Security</h2>
             <div class="ofr-for">Incl. Agentic AI &middot; Canada &middot; US &middot; Global</div>
             <p class="ofr-blurb">We attack it so they can't. Authorized testing of networks, web apps, cloud and the AI agents your business is starting to trust.</p>
@@ -1275,7 +1276,7 @@
               <a href="#asm-hipaa">HIPAA Risk Assessment</a>
               <a href="#asm-pqc">PQC Readiness</a>
             </div>
-            <div class="ofr-meta"><strong>7 assessments</strong> &middot; free to US$65,000</div>
+            <div class="ofr-meta"><strong>7 assessments</strong> &middot; <span class="pg pg-inline" data-pg><button type="button" class="pg-btn" aria-expanded="false"><i data-lucide="eye"></i><span>View pricing</span></button><span class="pg-val" hidden>free to US$65,000</span></span></div>
             <a href="#assessments" class="btn btn-outline" style="border:2px solid rgba(255,255,255,0.5);color:#FFFFFF;">Compare all assessments <i data-lucide="arrow-down" style="width:18px;height:18px;"></i></a>
             <a href="#concierge" class="ofr-link">Not sure? Answer two questions</a>
           </article>
@@ -1289,6 +1290,8 @@
         </div>
       </div>
     </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Post-quantum readiness</span><i></i><span>Cyber insurability</span><i></i><span>Penetration testing</span><i></i><span>AI agent security</span><i></i><span>Security assessments</span><i></i><span>Post-quantum readiness</span><i></i><span>Cyber insurability</span><i></i><span>Penetration testing</span><i></i><span>AI agent security</span><i></i><span>Security assessments</span><i></i></div></div>
 
     <!-- ========== CYBERSECURITY ASSESSMENTS (ALL) ========== -->
     <section class="section" id="assessments" style="background: linear-gradient(180deg, #000000, #0A0A0F, #000000); border-top:1px solid rgba(255,255,255,0.12);" aria-label="All cybersecurity assessments">
@@ -1319,7 +1322,7 @@
         </div>
         <div class="asm-grid">
           <article class="asm-card reveal" id="asm-snapshot">
-            <div class="asm-top"><span class="asm-price free">FREE</span><span class="asm-of">Offering 02</span></div>
+            <div class="asm-top"><span class="asm-price free">FREE</span><span class="asm-of">Cyber Insurability</span></div>
             <h3>Free Insurability Snapshot</h3>
             <div class="asm-who">Any business facing a cyber insurance renewal</div>
             <ul><li>Self-scored check across 10 security domains</li><li>See where an underwriter would push back</li><li>Results by email, no sales call</li></ul>
@@ -1327,7 +1330,7 @@
             <a href="#quiz" class="btn btn-outline btn-sm">Take the Snapshot</a>
           </article>
           <article class="asm-card reveal" id="asm-pilot" data-delay="1">
-            <div class="asm-top"><span class="asm-price">$295 CAD</span><span class="asm-of">Offering 02</span></div>
+            <div class="asm-top"><span class="asm-price pg" data-pg><button type="button" class="pg-btn" aria-expanded="false"><i data-lucide="eye"></i><span>View price</span></button><span class="pg-val" hidden>$295 CAD</span></span><span class="asm-of">Cyber Insurability</span></div>
             <h3>Pilot Snapshot</h3>
             <div class="asm-who">Owner-operated businesses &middot; worldwide</div>
             <ul><li>Same-day, tightly scoped pass</li><li>Your highest-impact controls only</li><li>One-page Gap Analysis report</li></ul>
@@ -1335,7 +1338,7 @@
             <a href="#contact" class="btn btn-outline btn-sm">Book a Snapshot</a>
           </article>
           <article class="asm-card reveal" id="asm-core" data-delay="2">
-            <div class="asm-top"><span class="asm-price">$1,995 &ndash; $2,995 CAD</span><span class="asm-of">Offering 02</span></div>
+            <div class="asm-top"><span class="asm-price pg" data-pg><button type="button" class="pg-btn" aria-expanded="false"><i data-lucide="eye"></i><span>View price</span></button><span class="pg-val" hidden>$1,995 &ndash; $2,995 CAD</span></span><span class="asm-of">Cyber Insurability</span></div>
             <h3>Core Readiness Assessment</h3>
             <div class="asm-who">Businesses preparing a cyber insurance application</div>
             <ul><li>Evidence Confidence Level, 0-5, across 40 controls</li><li>Written Gap Analysis</li><li>Prioritized remediation roadmap</li></ul>
@@ -1343,7 +1346,7 @@
             <a href="#pricing" class="btn btn-outline btn-sm">See the Ladder</a>
           </article>
           <article class="asm-card reveal" id="asm-sra" data-delay="3">
-            <div class="asm-top"><span class="asm-price">$2,495 &ndash; $3,995 CAD</span><span class="asm-of">Standalone</span></div>
+            <div class="asm-top"><span class="asm-price pg" data-pg><button type="button" class="pg-btn" aria-expanded="false"><i data-lucide="eye"></i><span>View price</span></button><span class="pg-val" hidden>$2,495 &ndash; $3,995 CAD</span></span><span class="asm-of">Standalone</span></div>
             <h3>Security Risk Assessment &amp; Audit Readiness</h3>
             <div class="asm-who">Organizations facing an audit, a customer review or a board</div>
             <ul><li>Full organizational risk assessment</li><li>Readiness against SOC 2, ISO 27001, HIPAA or PCI DSS</li><li>Findings report your audit committee can read</li></ul>
@@ -1367,7 +1370,7 @@
             <a href="/hipaa-compliance.html" class="btn btn-outline btn-sm">See HIPAA Services</a>
           </article>
           <article class="asm-card reveal" id="asm-pqc" data-delay="2">
-            <div class="asm-top"><span class="asm-price">US$38,000 &ndash; $65,000</span><span class="asm-of">Offering 01</span></div>
+            <div class="asm-top"><span class="asm-price pg" data-pg><button type="button" class="pg-btn" aria-expanded="false"><i data-lucide="eye"></i><span>View price</span></button><span class="pg-val" hidden>US$38,000 &ndash; $65,000</span></span><span class="asm-of">Post-Quantum</span></div>
             <h3>PQC Readiness Assessment</h3>
             <div class="asm-who">Enterprises &amp; public sector &middot; US, Canada, Global</div>
             <ul><li>Cryptographic discovery and CBOM</li><li>Independent quantum risk scoring and migration waves</li><li>Vendor readiness sweep and executive readout</li></ul>
@@ -1387,13 +1390,13 @@
     </section>
 
     <!-- ========== ENTERPRISE OFFERING: PQC READINESS PROGRAM ========== -->
-    <section class="section" id="enterprise-pqc" style="background: linear-gradient(180deg, var(--bg-primary), #0A0A0F, var(--bg-primary)); border-top:1px solid rgba(176,38,255,0.35); border-bottom:1px solid rgba(176,38,255,0.35);" aria-label="Offering 01: Enterprise PQC Readiness Program for the United States, Canada and global clients">
+    <section class="section" id="enterprise-pqc" style="background: linear-gradient(180deg, var(--bg-primary), #0A0A0F, var(--bg-primary)); border-top:1px solid rgba(176,38,255,0.35); border-bottom:1px solid rgba(176,38,255,0.35);" aria-label="Enterprise PQC Readiness Program for the United States, Canada and global clients">
       <div class="container">
         <div class="fp fp-ph reveal">
           <div class="fp-bg" data-speed="0.07" aria-hidden="true"><img src="/images/photos/panel-pqc-1800.webp" srcset="/images/photos/panel-pqc-800.webp 800w, /images/photos/panel-pqc-1800.webp 1800w" sizes="(max-width: 800px) 100vw, 1200px" alt="" width="1800" height="1265" loading="lazy" decoding="async" style="--pos:62% 50%"></div>
-          <span class="fp-tag" aria-hidden="true">OFFERING 01 &middot; PQC</span>
+          <span class="fp-tag" aria-hidden="true">POST-QUANTUM READINESS</span>
           <div class="fp-inner">
-            <span class="ofr-tag ofr-tag-solid">Offering 01</span> <span class="ofr-tag">Enterprise &middot; US &middot; Canada &middot; Global</span>
+            <span class="ofr-tag ofr-tag-solid">Post-Quantum Readiness</span> <span class="ofr-tag">Enterprise &middot; US &middot; Canada &middot; Global</span>
             <h2 class="fp-h">Defend the future. Prove it today.</h2>
             <p class="fp-p">The Enterprise PQC Readiness Program. Discover your cryptography, rank the quantum risk, design a crypto-agile target state and brief your board. Fixed scope, written rules of engagement, vendor-neutral.</p>
             <a class="fp-link" href="/pqc-readiness.html">Explore the PQC Readiness Program <span>&rarr;</span></a>
@@ -1413,12 +1416,13 @@
             <a class="fp-link" href="/pqc-readiness.html#why-now" style="align-self:flex-start;margin-top:14px;">Why the inventory comes first <span>&rarr;</span></a>
           </div>
         </div>
+        <div class="pg-bar reveal"><span>Pricing is shown on request.</span><button type="button" class="pg-btn pg-all" data-pg-all aria-pressed="false"><i data-lucide="eye"></i><span>Reveal all pricing</span></button></div>
         <div class="solutions-grid">
           <div class="card solution-card reveal" data-delay="1">
-            <div class="card-ph ph"><img src="/images/photos/pqc-boardroom-1800.webp" srcset="/images/photos/pqc-boardroom-800.webp 800w, /images/photos/pqc-boardroom-1800.webp 1800w" sizes="(max-width: 700px) 90vw, 300px" alt="A bright boardroom with a long table and floor-to-ceiling windows" width="1800" height="1200" loading="lazy" decoding="async" style="--pos:40% 55%"><span class="chip-n">MODEL 01</span></div>
+            <div class="card-ph ph"><img src="/images/photos/pqc-boardroom-1800.webp" srcset="/images/photos/pqc-boardroom-800.webp 800w, /images/photos/pqc-boardroom-1800.webp 1800w" sizes="(max-width: 700px) 90vw, 300px" alt="A bright boardroom with a long table and floor-to-ceiling windows" width="1800" height="1200" loading="lazy" decoding="async" style="--pos:40% 55%"><span class="chip-n">Executive briefing</span></div>
             <span class="badge badge-blue">2 weeks</span>
             <h3 class="card-title" style="margin-top:16px;">Executive Briefing &amp; Tabletop</h3>
-            <div class="solution-price">$9,500 USD flat</div>
+            <div class="solution-price"><span class="pg" data-pg><button type="button" class="pg-btn" aria-expanded="false"><i data-lucide="eye"></i><span>View pricing</span></button><span class="pg-val" hidden>$9,500 USD flat</span></span></div>
             <ul class="solution-features">
               <li>Executive briefing for your sector and region</li>
               <li>Facilitated tabletop exercise</li>
@@ -1427,10 +1431,10 @@
             <a href="/pqc-readiness.html#models" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">See Details</a>
           </div>
           <div class="card solution-card reveal" data-delay="2">
-            <div class="card-ph ph"><img src="/images/photos/pqc-discovery-1800.webp" srcset="/images/photos/pqc-discovery-800.webp 800w, /images/photos/pqc-discovery-1800.webp 1800w" sizes="(max-width: 700px) 90vw, 300px" alt="Source code on monitors, seen through a pair of glasses" width="1800" height="1350" loading="lazy" decoding="async" style="--pos:50% 45%"><span class="chip-n">MODEL 02</span></div>
+            <div class="card-ph ph"><img src="/images/photos/pqc-discovery-1800.webp" srcset="/images/photos/pqc-discovery-800.webp 800w, /images/photos/pqc-discovery-1800.webp 1800w" sizes="(max-width: 700px) 90vw, 300px" alt="Source code on monitors, seen through a pair of glasses" width="1800" height="1350" loading="lazy" decoding="async" style="--pos:50% 45%"><span class="chip-n">Readiness assessment</span></div>
             <span class="badge badge-blue">6 weeks</span>
             <h3 class="card-title" style="margin-top:16px;">PQC Readiness Assessment</h3>
-            <div class="solution-price">$38,000 &ndash; $65,000 USD</div>
+            <div class="solution-price"><span class="pg" data-pg><button type="button" class="pg-btn" aria-expanded="false"><i data-lucide="eye"></i><span>View pricing</span></button><span class="pg-val" hidden>$38,000 &ndash; $65,000 USD</span></span></div>
             <ul class="solution-features">
               <li>Cryptographic discovery and CBOM</li>
               <li>Independent quantum risk scoring and migration waves</li>
@@ -1439,10 +1443,10 @@
             <a href="/pqc-readiness.html#models" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">See Details</a>
           </div>
           <div class="card solution-card highlighted reveal" data-delay="3">
-            <div class="card-ph ph"><img src="/images/photos/pqc-datacenter-1800.webp" srcset="/images/photos/pqc-datacenter-800.webp 800w, /images/photos/pqc-datacenter-1800.webp 1800w" sizes="(max-width: 700px) 90vw, 300px" alt="Glowing network ports on a server rack" width="1800" height="1201" loading="lazy" decoding="async" style="--pos:50% 50%"><span class="chip-n">MODEL 03</span></div>
+            <div class="card-ph ph"><img src="/images/photos/pqc-datacenter-1800.webp" srcset="/images/photos/pqc-datacenter-800.webp 800w, /images/photos/pqc-datacenter-1800.webp 1800w" sizes="(max-width: 700px) 90vw, 300px" alt="Glowing network ports on a server rack" width="1800" height="1201" loading="lazy" decoding="async" style="--pos:50% 50%"><span class="chip-n">Roadmap &amp; architecture</span></div>
             <span class="badge badge-orange">12 weeks</span>
             <h3 class="card-title" style="margin-top:16px;">PQC Roadmap &amp; Architecture</h3>
-            <div class="solution-price">$95,000 &ndash; $165,000 USD</div>
+            <div class="solution-price"><span class="pg" data-pg><button type="button" class="pg-btn" aria-expanded="false"><i data-lucide="eye"></i><span>View pricing</span></button><span class="pg-val" hidden>$95,000 &ndash; $165,000 USD</span></span></div>
             <ul class="solution-features">
               <li>Technical Strategy and Implementation Case</li>
               <li>Crypto-agility architecture and engineering designs</li>
@@ -1451,10 +1455,10 @@
             <a href="/pqc-readiness.html#models" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">See Details</a>
           </div>
           <div class="card solution-card reveal" data-delay="4">
-            <div class="card-ph ph"><img src="/images/photos/pqc-workshop-1800.webp" srcset="/images/photos/pqc-workshop-800.webp 800w, /images/photos/pqc-workshop-1800.webp 1800w" sizes="(max-width: 700px) 90vw, 300px" alt="Hands sketching a wireframe on paper beside a laptop" width="1800" height="1200" loading="lazy" decoding="async" style="--pos:45% 50%"><span class="chip-n">MODEL 04</span></div>
+            <div class="card-ph ph"><img src="/images/photos/pqc-workshop-1800.webp" srcset="/images/photos/pqc-workshop-800.webp 800w, /images/photos/pqc-workshop-1800.webp 1800w" sizes="(max-width: 700px) 90vw, 300px" alt="Hands sketching a wireframe on paper beside a laptop" width="1800" height="1200" loading="lazy" decoding="async" style="--pos:45% 50%"><span class="chip-n">Program partner</span></div>
             <span class="badge badge-blue">6&ndash;12 months</span>
             <h3 class="card-title" style="margin-top:16px;">PQC Program Partner</h3>
-            <div class="solution-price">$18,000 &ndash; $32,000 / mo USD</div>
+            <div class="solution-price"><span class="pg" data-pg><button type="button" class="pg-btn" aria-expanded="false"><i data-lucide="eye"></i><span>View pricing</span></button><span class="pg-val" hidden>$18,000 &ndash; $32,000 / mo USD</span></span></div>
             <ul class="solution-features">
               <li>Fractional technical lead for your PQC program</li>
               <li>Wave oversight, vendor reviews, quarterly board reporting</li>
@@ -1465,33 +1469,33 @@
         </div>
         <div class="reveal" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:36px;">
           <a href="/pqc-readiness.html" class="btn btn-primary">View the PQC Readiness Program <i data-lucide="arrow-right" style="width:18px;height:18px;"></i></a>
-          <a href="/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.3.pdf" class="btn btn-outline" download><i data-lucide="file-down" style="width:18px;height:18px;"></i> Download the Program Profile (PDF)</a>
+          <a href="/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.4.pdf" class="btn btn-outline" download><i data-lucide="file-down" style="width:18px;height:18px;"></i> Download the Program Profile (PDF)</a>
         </div>
-        <p class="reveal" style="max-width:760px;margin:22px auto 0;text-align:center;color:var(--text-secondary);font-size:0.9em;">Prices are guideposts in US dollars for typical scope; Canadian clients are invoiced in CAD. Offering 01 is a separate enterprise service from Offering 02, Cyber Insurability Assurance, below.</p>
+        <p class="reveal" style="max-width:760px;margin:22px auto 0;text-align:center;color:var(--text-secondary);font-size:0.9em;">Pricing is shown in US dollars as a guidepost for typical scope; Canadian clients are invoiced in CAD. The Enterprise PQC Readiness Program is a separate service from Cyber Insurability Assurance, below.</p>
       </div>
     </section>
 
-    <!-- ========== OFFERING 02: CYBER INSURABILITY ASSURANCE ========== -->
-    <section class="ofr-banner ofr-ph" id="cia" aria-label="Offering 02: Cyber Insurability Assurance">
+    <!-- ========== Cyber Insurability Assurance ========== -->
+    <section class="ofr-banner ofr-ph" id="cia" aria-label="Cyber Insurability Assurance">
       <div class="ofr-bg" data-speed="0.07" aria-hidden="true"><img src="/images/photos/hero-insurance-1800.webp" srcset="/images/photos/hero-insurance-800.webp 800w, /images/photos/hero-insurance-1800.webp 1800w" sizes="100vw" alt="" width="1800" height="1200" loading="lazy" decoding="async" style="--pos:50% 62%"></div>
       <div class="container ofr-banner-inner">
         <div class="reveal">
-          <span class="ofr-tag ofr-tag-solid">Offering 02</span> <span class="ofr-tag">Owner-operated businesses &middot; Global</span>
+          <span class="ofr-tag ofr-tag-solid">Cyber Insurability</span> <span class="ofr-tag">Owner-operated businesses &middot; Global</span>
           <h2>Cyber Insurability Assurance</h2>
           <p>We independently verify the controls behind your cyber insurance application, document the evidence, and flag what is missing before your broker submits it. We don't sell, bind or advise on insurance.</p>
         </div>
         <div class="ofr-banner-ctas reveal" data-delay="2">
           <a href="#quiz" class="btn btn-primary" style="background:#B026FF;color:#FFFFFF;border:2px solid #B026FF;font-weight:700;"><i data-lucide="shield-check" style="width:18px;height:18px;"></i> Free Insurability Snapshot</a>
-          <a href="#pricing" class="btn btn-outline" style="border:2px solid rgba(255,255,255,0.5);color:#FFFFFF;">Pricing from $295 CAD</a>
+          <a href="#pricing" class="btn btn-outline" data-reveal-all="pricing" style="border:2px solid rgba(255,255,255,0.5);color:#FFFFFF;">View pricing</a>
         </div>
       </div>
     </section>
 
-    <!-- ========== OFFERING 02: THE JOURNEY ========== -->
+    <!-- ========== The Journey ========== -->
     <section class="story-sec" id="insurability-story" aria-label="From paperwork to proof: how a cyber insurability engagement runs">
       <div class="container">
         <div class="story-head reveal">
-          <span class="ofr-tag">Offering 02 &middot; The journey</span>
+          <span class="ofr-tag">Cyber Insurability &middot; The journey</span>
           <h2>From paperwork to proof.</h2>
           <p>Most renewals start with a stack of answers nobody can back up. We turn them into evidence your broker can submit.</p>
         </div>
@@ -1702,67 +1706,68 @@
     <section class="section" id="pricing" style="background: linear-gradient(180deg, var(--bg-primary), var(--bg-secondary), var(--bg-primary));" aria-label="Cyber insurance readiness pricing">
       <div class="container">
         <div class="section-header reveal">
-          <span class="ofr-tag ofr-tag-solid" style="margin-bottom:16px;">Offering 02 &middot; Cyber Insurability Assurance pricing</span>
+          <span class="ofr-tag ofr-tag-solid" style="margin-bottom:16px;">Cyber Insurability Assurance &middot; Pricing</span>
           <h2 class="section-title" style="-webkit-text-fill-color:var(--text-primary);background:none;color:var(--text-primary);">One Ladder, Paid From the First Deliverable Onward</h2>
           <p class="section-subtitle" style="color:#B026FF;">No free tier. A paid Pilot Snapshot gets you a real, specific answer the same week, not a sales call.</p>
+          <div class="pg-bar pg-bar-center"><span>Pricing is shown on request.</span><button type="button" class="pg-btn pg-all" data-pg-all aria-pressed="false"><i data-lucide="eye"></i><span>Reveal all pricing</span></button></div>
         </div>
         <div class="solutions-grid">
           <div class="card solution-card reveal" data-delay="1">
             <span class="badge badge-orange">Start Here</span>
             <h3 class="card-title" style="margin-top:16px;">Pilot Snapshot</h3>
-            <div class="solution-price">$295 CAD flat</div>
+            <div class="solution-price"><span class="pg" data-pg><button type="button" class="pg-btn" aria-expanded="false"><i data-lucide="eye"></i><span>View pricing</span></button><span class="pg-val" hidden>$295 CAD flat</span></span></div>
             <ul class="solution-features">
               <li>Same-day, tightly-scoped pass</li>
               <li>Your highest-impact controls only</li>
               <li>One-page Gap Analysis report</li>
               <li>Done within a week</li>
             </ul>
-            <a href="#contact" onclick="prefillService('Pilot Snapshot')" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">Book a Snapshot</a>
+            <a href="#contact" data-prefill="Pilot Snapshot" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">Book a Snapshot</a>
           </div>
           <div class="card solution-card reveal" data-delay="2">
             <span class="badge badge-blue">Most Common</span>
             <h3 class="card-title" style="margin-top:16px;">Core Readiness Assessment</h3>
-            <div class="solution-price">$1,995 – $2,995</div>
+            <div class="solution-price"><span class="pg" data-pg><button type="button" class="pg-btn" aria-expanded="false"><i data-lucide="eye"></i><span>View pricing</span></button><span class="pg-val" hidden>$1,995 – $2,995</span></span></div>
             <ul class="solution-features">
               <li>Evidence Confidence Level scoring, all 40 controls</li>
               <li>Written Gap Analysis</li>
               <li>Prioritized remediation roadmap</li>
             </ul>
-            <a href="#contact" onclick="prefillService('Core Readiness Assessment')" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">Get Started</a>
+            <a href="#contact" data-prefill="Core Readiness Assessment" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">Get Started</a>
           </div>
           <div class="card solution-card highlighted reveal" data-delay="3">
             <span class="badge badge-orange">Full Service</span>
             <h3 class="card-title" style="margin-top:16px;">Evidence Package + Broker Support</h3>
-            <div class="solution-price">$2,995 – $4,995</div>
+            <div class="solution-price"><span class="pg" data-pg><button type="button" class="pg-btn" aria-expanded="false"><i data-lucide="eye"></i><span>View pricing</span></button><span class="pg-val" hidden>$2,995 – $4,995</span></span></div>
             <ul class="solution-features">
               <li>Proof artifacts assembled (MFA, EDR, backups, IR plan)</li>
               <li>Remediation roadmap</li>
               <li>Direct support through your broker's submission</li>
             </ul>
-            <a href="#contact" onclick="prefillService('Evidence Package')" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">Get Started</a>
+            <a href="#contact" data-prefill="Evidence Package" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">Get Started</a>
           </div>
           <div class="card solution-card reveal" data-delay="4">
             <span class="badge badge-blue">Ongoing</span>
             <h3 class="card-title" style="margin-top:16px;">Continuous Assurance Retainer</h3>
-            <div class="solution-price">$299 – $999/mo</div>
+            <div class="solution-price"><span class="pg" data-pg><button type="button" class="pg-btn" aria-expanded="false"><i data-lucide="eye"></i><span>View pricing</span></button><span class="pg-val" hidden>$299 – $999/mo</span></span></div>
             <ul class="solution-features">
               <li>Ongoing drift monitoring</li>
               <li>Evidence stays current between renewals</li>
               <li>Nothing rebuilt from zero next year</li>
             </ul>
-            <a href="#contact" onclick="prefillService('Continuous Assurance Retainer')" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">Get Started</a>
+            <a href="#contact" data-prefill="Continuous Assurance Retainer" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">Get Started</a>
           </div>
           <div class="card solution-card reveal" data-delay="5">
             <span class="badge badge-blue">Broader Scope</span>
             <h3 class="card-title" style="margin-top:16px;">Security Risk Assessments &amp; Security Audit Readiness</h3>
-            <div class="solution-price">$2,495 – $3,995</div>
+            <div class="solution-price"><span class="pg" data-pg><button type="button" class="pg-btn" aria-expanded="false"><i data-lucide="eye"></i><span>View pricing</span></button><span class="pg-val" hidden>$2,495 – $3,995</span></span></div>
             <ul class="solution-features">
               <li>Full organizational risk assessment, not scoped to a single insurance application</li>
               <li>Audit-readiness review against the framework your auditor actually uses (SOC 2, ISO 27001, HIPAA, PCI DSS)</li>
               <li>Same Evidence Confidence Level methodology, applied to whatever you're being audited against</li>
               <li>Prioritized findings report your audit committee or board can actually read</li>
             </ul>
-            <a href="#contact" onclick="prefillService('Security Risk Assessment')" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">Get Started</a>
+            <a href="#contact" data-prefill="Security Risk Assessment" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">Get Started</a>
           </div>
         </div>
       </div>
@@ -1774,25 +1779,26 @@
         <div class="section-header reveal">
           <h2 class="section-title">Already Know You Want Continuous Assurance? Start It Online.</h2>
           <p class="section-subtitle">Subscribe directly -- no call required. Your first passport is still reviewed by a human before it ever reaches a broker or carrier.</p>
+          <div class="pg-bar pg-bar-center"><span>Pricing is shown on request.</span><button type="button" class="pg-btn pg-all" data-pg-all aria-pressed="false"><i data-lucide="eye"></i><span>Reveal all pricing</span></button></div>
         </div>
         <div class="solutions-grid reveal">
           <div class="card solution-card">
             <h3 class="card-title">Standard</h3>
-            <div class="solution-price">$299/mo</div>
-            <button type="button" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;" onclick="startCheckout('standard', this)">Subscribe</button>
+            <div class="solution-price"><span class="pg" data-pg><button type="button" class="pg-btn" aria-expanded="false"><i data-lucide="eye"></i><span>View pricing</span></button><span class="pg-val" hidden>$299/mo</span></span></div>
+            <button type="button" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;" data-checkout="standard">Subscribe</button>
           </div>
           <div class="card solution-card highlighted">
             <h3 class="card-title">Growth</h3>
-            <div class="solution-price">$599/mo</div>
-            <button type="button" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;" onclick="startCheckout('growth', this)">Subscribe</button>
+            <div class="solution-price"><span class="pg" data-pg><button type="button" class="pg-btn" aria-expanded="false"><i data-lucide="eye"></i><span>View pricing</span></button><span class="pg-val" hidden>$599/mo</span></span></div>
+            <button type="button" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;" data-checkout="growth">Subscribe</button>
           </div>
           <div class="card solution-card">
             <h3 class="card-title">Enterprise</h3>
-            <div class="solution-price">$999/mo</div>
-            <button type="button" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;" onclick="startCheckout('enterprise', this)">Subscribe</button>
+            <div class="solution-price"><span class="pg" data-pg><button type="button" class="pg-btn" aria-expanded="false"><i data-lucide="eye"></i><span>View pricing</span></button><span class="pg-val" hidden>$999/mo</span></span></div>
+            <button type="button" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;" data-checkout="enterprise">Subscribe</button>
           </div>
         </div>
-        <p class="reveal" style="max-width:600px;margin:24px auto 0;text-align:center;color:var(--text-secondary);font-size:0.9em;">Prefer to talk first? <a href="#contact" onclick="prefillService('Continuous Assurance Retainer')" style="color:#FFFFFF;text-decoration:underline;">Use the form below instead</a>.</p>
+        <p class="reveal" style="max-width:600px;margin:24px auto 0;text-align:center;color:var(--text-secondary);font-size:0.9em;">Prefer to talk first? <a href="#contact" data-prefill="Continuous Assurance Retainer" style="color:#FFFFFF;text-decoration:underline;">Use the form below instead</a>.</p>
       </div>
     </section>
 
@@ -1830,20 +1836,20 @@
     <section class="stmt stmt-ph" aria-label="Break it before they do. Prove it before they ask.">
       <div class="stmt-bg" data-speed="0.1" aria-hidden="true"><img src="/images/photos/band-dusk-1800.webp" srcset="/images/photos/band-dusk-800.webp 800w, /images/photos/band-dusk-1800.webp 1800w" sizes="100vw" alt="" width="1800" height="1201" loading="lazy" decoding="async" style="--pos:50% 78%"></div>
       <div class="container stmt-inner reveal">
-        <h2 class="stmt-h">Break it before they do.<br><span>Prove it before they ask.</span></h2>
+        <h2 class="stmt-h"><span class="stmt-line" data-drift="-1">Break it before they do.</span> <span class="stmt-line stmt-accent" data-drift="1">Prove it before they ask.</span></h2>
         <p class="stmt-p">Attackers test your defenses without permission. Underwriters, auditors and boards test your evidence without warning. We do both first, under written authorization, so you hear it from us.</p>
         <a class="fp-link" href="#offensive">See offensive security <span>&rarr;</span></a>
       </div>
     </section>
 
-    <!-- ========== OFFERING 03: PENETRATION TESTING & OFFENSIVE SECURITY ========== -->
-    <section class="section" id="offensive" style="background: linear-gradient(180deg, #000000, #0A0A0F, #000000);" aria-label="Offering 03: Penetration testing and offensive security, including agentic AI">
+    <!-- ========== Penetration Testing & Offensive Security ========== -->
+    <section class="section" id="offensive" style="background: linear-gradient(180deg, #000000, #0A0A0F, #000000);" aria-label="Penetration testing and offensive security, including agentic AI">
       <div class="container">
         <div class="fp fp-ph reveal">
           <div class="fp-bg" data-speed="0.07" aria-hidden="true"><img src="/images/photos/panel-offensive-1800.webp" srcset="/images/photos/panel-offensive-800.webp 800w, /images/photos/panel-offensive-1800.webp 1800w" sizes="(max-width: 800px) 100vw, 1200px" alt="" width="1800" height="774" loading="lazy" decoding="async" style="--pos:100% 45%"></div>
-          <span class="fp-tag" aria-hidden="true">OFFERING 03 &middot; OFFENSIVE</span>
+          <span class="fp-tag" aria-hidden="true">OFFENSIVE SECURITY</span>
           <div class="fp-inner">
-            <span class="ofr-tag ofr-tag-solid">Offering 03</span> <span class="ofr-tag">Penetration testing &middot; Offensive security &middot; Agentic AI</span>
+            <span class="ofr-tag ofr-tag-solid">Offensive Security</span> <span class="ofr-tag">Penetration testing &middot; Offensive security &middot; Agentic AI</span>
             <h2 class="fp-h">We attack it so they can't.</h2>
             <p class="fp-p">Authorized penetration testing and offensive security for the systems attackers target first: networks, web apps, APIs, cloud and the AI agents your business is starting to trust.</p>
             <a class="fp-link" href="#contact" data-prefill="Penetration Testing / Offensive Security">Scope a penetration test <span>&rarr;</span></a>
@@ -1911,11 +1917,13 @@
           <div><h3 style="color:var(--text-primary);font-size:1.1em;margin-bottom:6px;">What does Laurelshield actually do?</h3><p style="color:var(--text-secondary);font-size:0.93em;line-height:1.7;">We independently verify which answers on your cyber-insurance application are technically true, document the evidence, and identify what's missing before your broker submits it. We are not an insurance broker, agent, or MGA. We don't sell, bind, or advise on coverage.</p></div>
           <div><h3 style="color:var(--text-primary);font-size:1.1em;margin-bottom:6px;">Does Laurelshield replace my insurance broker?</h3><p style="color:var(--text-secondary);font-size:0.93em;line-height:1.7;">No. We never touch placement, commission, or coverage advice. That stays with your broker. We prepare the technical evidence; we don't compete for placement.</p></div>
           <div><h3 style="color:var(--text-primary);font-size:1.1em;margin-bottom:6px;">Why would my application get declined if I already have the controls?</h3><p style="color:var(--text-secondary);font-size:0.93em;line-height:1.7;">Underwriting has shifted from self-attestation to evidence-based validation. The most common finding in industry advisory commentary: most application problems are a documentation gap, not a tooling gap.</p></div>
-          <div><h3 style="color:var(--text-primary);font-size:1.1em;margin-bottom:6px;">How much does this cost?</h3><p style="color:var(--text-secondary);font-size:0.93em;line-height:1.7;">A Pilot Snapshot is a flat $295 CAD. A full Core Readiness Assessment runs $1,995–$2,995. See the pricing above for the full ladder.</p></div>
+          <div><h3 style="color:var(--text-primary);font-size:1.1em;margin-bottom:6px;">How much does this cost?</h3><p style="color:var(--text-secondary);font-size:0.93em;line-height:1.7;">The Pilot Snapshot is a flat fee, and the Core Readiness Assessment is priced for your size and renewal date. Select <a href="#pricing" data-reveal-all="pricing" style="text-decoration:underline;">View pricing</a> for the full ladder.</p></div>
           <div><h3 style="color:var(--text-primary);font-size:1.1em;margin-bottom:6px;">How do I get started?</h3><p style="color:var(--text-secondary);font-size:0.93em;line-height:1.7;">Call (403) 966-8833, email contact@laurelshield.com, or use the form below. We'll scope a Pilot Snapshot or Core Readiness Assessment around your next renewal date.</p></div>
         </div>
       </div>
     </section>
+
+    <div class="ticker ticker-rev" aria-hidden="true"><div class="ticker-track"><span>Evidence, not assurances.</span><i></i><span>Secure for what’s next.</span><i></i><span>Test the agents before they act.</span><i></i><span>Evidence, not assurances.</span><i></i><span>Secure for what’s next.</span><i></i><span>Test the agents before they act.</span><i></i></div></div>
 
     <!-- ========== CONTACT / FINAL CTA ========== -->
     <section class="section contact-section contact-ph" id="contact" aria-label="Contact Laurelshield for a cyber insurance readiness assessment">
@@ -1959,7 +1967,7 @@
                   <label for="contact-service">Service Interest</label>
                   <select id="contact-service" name="service">
                     <option value="">Select a service...</option>
-                    <option value="Pilot Snapshot">Pilot Snapshot ($295)</option>
+                    <option value="Pilot Snapshot">Pilot Snapshot</option>
                     <option value="Core Readiness Assessment">Core Readiness Assessment</option>
                     <option value="Evidence Package">Evidence Package + Broker Support</option>
                     <option value="Continuous Assurance Retainer">Continuous Assurance Retainer</option>
@@ -2028,14 +2036,14 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="#hero" class="nav-brand" style="font-size:26px;"><img src="/images/laurelshield-logo.png" alt="" />Laurelshield</a>
-          <p><strong>Secure for what's next.</strong> Independent cybersecurity consulting. <strong>01:</strong> Enterprise PQC Readiness Program. <strong>02:</strong> Cyber Insurability Assurance. <strong>03:</strong> Penetration Testing &amp; Offensive Security, including agentic AI. Plus every cybersecurity assessment in one place. We don't sell insurance or security products.</p>
+          <p><strong>Secure for what's next.</strong> Independent cybersecurity consulting. Enterprise PQC Readiness Program, Cyber Insurability Assurance, and Penetration Testing &amp; Offensive Security, including agentic AI. Plus every cybersecurity assessment in one place. We don't sell insurance or security products.</p>
         </div>
         <div class="footer-col">
           <h4>Offerings</h4>
           <ul>
-            <li><a href="/pqc-readiness.html">01 &middot; Enterprise PQC Readiness Program</a></li>
-            <li><a href="#cia">02 &middot; Cyber Insurability Assurance</a></li>
-            <li><a href="#offensive">03 &middot; Offensive Security &amp; Agentic AI Testing</a></li>
+            <li><a href="/pqc-readiness.html">Enterprise PQC Readiness Program</a></li>
+            <li><a href="#cia">Cyber Insurability Assurance</a></li>
+            <li><a href="#offensive">Offensive Security &amp; Agentic AI Testing</a></li>
             <li><a href="#assessments">Cybersecurity Assessments</a></li>
             <li><a href="/ai-security-assessment.html">AI Security Assessment</a></li>
             <li><a href="/hipaa-compliance.html">HIPAA Security Risk Assessment</a></li>
@@ -2465,19 +2473,22 @@
             <p style="color:var(--text-secondary);font-size:0.88em;margin-bottom:14px;">Enter your email to unlock detailed recommendations and receive a copy of your results.</p>
             <div style="display:flex;gap:8px;max-width:420px;margin:0 auto;">
               <input type="email" id="quiz-email-input" placeholder="your@email.com" style="flex:1;padding:10px 14px;border-radius:0;border:1px solid var(--border-color);background:var(--bg-card);color:var(--text-primary);font-family:var(--font-sans);font-size:0.92em;" required>
-              <button onclick="submitQuizEmail('${category}',${total},${max},'${color}','${desc.replace(/'/g,"\\'")}','${cta}','${ctaText.replace(/'/g,"\\'")}')" style="padding:10px 20px;background:#B026FF;color:#FFFFFF;border:none;border-radius:0;font-weight:700;cursor:pointer;white-space:nowrap;font-family:var(--font-sans);transition:background 0.2s;">Unlock Report</button>
+              <button type="button" data-quiz="submit" style="padding:10px 20px;background:#B026FF;color:#FFFFFF;border:none;border-radius:0;font-weight:700;cursor:pointer;white-space:nowrap;font-family:var(--font-sans);transition:background 0.2s;">Unlock Report</button>
             </div>
             <p id="quiz-email-error" style="color:var(--accent-red);font-size:0.82em;margin-top:6px;display:none;"></p>
-            <button onclick="skipQuizEmail('${category}',${total},${max},'${color}','${desc.replace(/'/g,"\\'")}','${cta}','${ctaText.replace(/'/g,"\\'")}')" style="background:none;border:none;color:var(--text-muted);font-size:0.8em;cursor:pointer;margin-top:10px;text-decoration:underline;">Skip, just show my results</button>
+            <button type="button" data-quiz="skip" style="background:none;border:none;color:var(--text-muted);font-size:0.8em;cursor:pointer;margin-top:10px;text-decoration:underline;">Skip, just show my results</button>
           </div>
 
           <div id="quiz-full-results" style="display:none;">
             <p class="quiz-description">${desc}</p>
             <a href="${cta}" target="_blank" rel="noopener" class="btn btn-primary">${ctaText}</a>
-            <br><button class="quiz-retake" onclick="resetQuiz()">&#8634; Retake Assessment</button>
+            <br><button class="quiz-retake" type="button" data-quiz="retake">&#8634; Retake Assessment</button>
           </div>
         </div>
       `;
+      quizContainer.querySelector('[data-quiz="submit"]').addEventListener('click', function () { window.submitQuizEmail(category, total, max, color, desc, cta, ctaText); });
+      quizContainer.querySelector('[data-quiz="skip"]').addEventListener('click', function () { window.skipQuizEmail(category, total, max, color, desc, cta, ctaText); });
+      quizContainer.querySelector('[data-quiz="retake"]').addEventListener('click', function () { window.resetQuiz(); });
       // Animate score bar
       requestAnimationFrame(() => {
         setTimeout(() => {
@@ -3333,7 +3344,11 @@
 
   </script>
   <script src="/js/photos.js?v=1" defer></script>
+  <script src="/js/motion.js?v=1" defer></script>
   <script>
+    document.querySelectorAll('[data-checkout]').forEach(function (b) {
+      b.addEventListener('click', function () { if (window.startCheckout) window.startCheckout(b.getAttribute('data-checkout'), b); });
+    });
     document.querySelectorAll('[data-prefill]').forEach(function (a) {
       a.addEventListener('click', function () { if (window.prefillService) window.prefillService(a.getAttribute('data-prefill')); });
     });
