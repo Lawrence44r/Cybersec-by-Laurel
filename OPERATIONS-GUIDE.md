@@ -1189,10 +1189,28 @@ A separate enterprise service (US, Canada and global clients), kept apart from t
 |---|---|
 | Offering page | `public/pqc-readiness.html` (self-contained CSS and JS; same design tokens as `index.html`) |
 | Homepage entry | `#enterprise-pqc` section in `public/index.html`, "Enterprise PQC" nav link, footer link, and a "PQC Readiness Program (Enterprise)" option in the contact form's Service Interest select |
-| Program profile PDF | `public/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.2.pdf` (10 pages, US Letter). Source HTML lives outside the repo in `PQC Consultant\Profile PDF Source\profile.html`; regenerate with Edge headless `--print-to-pdf --no-pdf-header-footer` |
+| Program profile PDF | `public/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.3.pdf` (10 pages, US Letter). Source HTML lives outside the repo in `PQC Consultant\Profile PDF Source\profile.html`; regenerate with Edge headless `--print-to-pdf --no-pdf-header-footer` |
 | Sitemap | `public/sitemap.xml` has entries for the page and the PDF |
 | Inquiry form | Posts JSON to the existing `POST /contact` endpoint. Region, role, organization size and timeline are folded into `message`; the selected engagement goes into `service` (prefixed `PQC Readiness Program (Enterprise):`). No server change was needed |
 
 **Pricing and terms** are in three places that must be kept in step: the `#models` section of `pqc-readiness.html` (and its JSON-LD `hasOfferCatalog`), the `#enterprise-pqc` cards in `index.html`, and the profile PDF (page 6 and rules of engagement on page 7). Prices are USD guideposts; Canadian clients are invoiced in CAD.
 
 **CSP note:** `script-src-attr 'none'` (helmet default) blocks inline `onclick` handlers. The new page uses `addEventListener` only.
+
+
+---
+
+## Appendix B. Slogans, imagery and Offering 03 (added December 2026)
+
+| Slogan | Where it appears |
+|---|---|
+| Secure for what's next. | Home hero headline; PQC page "Why now" kicker and footer; PDF page 2 |
+| Defend the future. Prove it today. | Home Offering 01 panel; PQC page hero; PDF cover |
+| Evidence, not assurances. | Home Assessments panel; PQC page deliverables kicker; PDF page 5 |
+| Break it before they do. Prove it before they ask. | Home statement band before Offering 03; PDF page 7 |
+| We attack it so they can't. | Home Offering 03 (Penetration Testing & Offensive Security) panel; PDF page 10 |
+| Test the agents before they act. | Home Offering 03, Agentic AI card; PDF page 10 |
+
+**Images** are original abstract artwork generated for the brand (`public/images/art/`, 1600x900 JPEG): `art-pqc-lattice`, `art-insurability-shield`, `art-assessment-heatmap`, `art-offensive-reticle`, `art-agentic-ai`, `art-horizon`. To swap in a photograph, replace the file with the same name (keep roughly 16:9, 200 KB or less, dark with purple highlights so the overlay text stays readable).
+
+**Offering 03** lives in `#offensive` on `index.html` (panel, two cards, rules strip) and has two contact-form options (`Agentic AI Penetration Testing`, `Penetration Testing / Offensive Security`). Its scope, rules and the 4-hour critical-finding notice are drafted copy: confirm them before relying on them. No price is shown; quotes are scoped after a call. CTA links use `data-prefill` plus one `addEventListener` script because the site's CSP blocks inline `onclick`.

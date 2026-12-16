@@ -121,6 +121,8 @@
     .hero { position: relative; padding: calc(var(--nav-h) + 80px) 0 72px; overflow: hidden; background: radial-gradient(ellipse at 70% 0%, rgba(176,38,255,0.22) 0%, transparent 55%), radial-gradient(ellipse at 0% 100%, rgba(176,38,255,0.10) 0%, transparent 50%), #000; }
     .hero::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(180deg, #000 0%, transparent 85%); -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%); pointer-events: none; }
     .hero .container { position: relative; z-index: 1; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #000000 0%, rgba(0,0,0,0.82) 42%, rgba(0,0,0,0.15) 100%), url('/images/art/art-pqc-lattice.jpg') right center / cover no-repeat; pointer-events: none; }
+    @media (max-width: 800px) { .hero::before { background: linear-gradient(90deg, rgba(0,0,0,0.9), rgba(0,0,0,0.75)), url('/images/art/art-pqc-lattice.jpg') center / cover no-repeat; } }
     .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border: 1px solid var(--accent-glow); background: var(--accent-dim); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.4px; margin-bottom: 26px; }
     .eyebrow .dot { width: 8px; height: 8px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
     .hero h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.05; font-weight: 800; letter-spacing: -1px; max-width: 900px; margin-bottom: 24px; }
@@ -296,11 +298,11 @@
     <section class="hero" id="overview" aria-label="PQC Readiness Program overview">
       <div class="container">
         <div class="eyebrow"><span class="dot"></span> OFFERING 01 &nbsp;·&nbsp; ENTERPRISE &nbsp;·&nbsp; UNITED STATES &nbsp;·&nbsp; CANADA &nbsp;·&nbsp; GLOBAL</div>
-        <h1>The <em>PQC Readiness Program</em>: know your cryptography, prove your plan, migrate on schedule.</h1>
-        <p class="lead">A fixed-scope program for enterprises and public-sector organizations moving to a <strong>crypto-agile, quantum-resistant security posture</strong>. We inventory the cryptography you actually run, rank the quantum risk, design the target state, write the strategy and procurement requirements, and brief your board. <strong>Independent and vendor-neutral.</strong> We do not resell PQC products.</p>
+        <h1><span class="sr-only">The PQC Readiness Program: </span>Defend the future. <em>Prove it today.</em></h1>
+        <p class="lead"><strong>The PQC Readiness Program: know your cryptography, prove your plan, migrate on schedule.</strong> A fixed-scope program for enterprises and public-sector organizations moving to a <strong>crypto-agile, quantum-resistant security posture</strong>. We inventory the cryptography you actually run, rank the quantum risk, design the target state, write the strategy and procurement requirements, and brief your board. <strong>Independent and vendor-neutral.</strong> We do not resell PQC products.</p>
         <div class="hero-ctas">
           <a href="#engage" class="btn btn-primary"><i data-lucide="calendar" style="width:18px;height:18px;"></i> Request a Scoping Call</a>
-          <a href="/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.2.pdf" class="btn btn-outline" download><i data-lucide="file-down" style="width:18px;height:18px;"></i> Download the Program Profile (PDF)</a>
+          <a href="/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.3.pdf" class="btn btn-outline" download><i data-lucide="file-down" style="width:18px;height:18px;"></i> Download the Program Profile (PDF)</a>
         </div>
         <div class="stats">
           <div class="stat"><div class="stat-n">2 wks to 12 mo</div><div class="stat-l">Four fixed-scope engagement models</div></div>
@@ -315,7 +317,7 @@
     <section class="section alt" id="why-now" aria-label="Why post-quantum readiness matters now">
       <div class="container">
         <div class="section-head reveal">
-          <div class="kicker">Why now</div>
+          <div class="kicker">Secure for what's next.</div>
           <h2>The standards are final. The dates are set. The inventory is the long pole.</h2>
           <p>Migration takes years because most organizations do not know where their cryptography lives. The work that decides your timeline starts with discovery, not with picking an algorithm.</p>
         </div>
@@ -392,7 +394,7 @@
     <section class="section alt" id="deliverables" aria-label="Deliverables and consulting kit">
       <div class="container">
         <div class="section-head reveal">
-          <div class="kicker">What you receive</div>
+          <div class="kicker">Evidence, not assurances.</div>
           <h2>Deliverables you can hand to a program office, an auditor or a board</h2>
         </div>
         <div class="split">
@@ -602,6 +604,7 @@
           <h2>Frequently asked questions</h2>
         </div>
         <div class="faq reveal">
+          <div class="faq-item"><button class="faq-q" type="button">Do you also test our systems and AI agents?</button><div class="faq-a"><p>Yes, as a separate offering. Offering 03, Penetration Testing and Offensive Security, covers authorized testing of networks, web applications, cloud and agentic AI systems. After the quantum risk is mapped, testing the systems and agents that depend on that cryptography is a natural next step. See the home page for scope and rules of engagement.</p></div></div>
           <div class="faq-item"><button class="faq-q" type="button">How is this different from Cyber Insurability Assurance?</button><div class="faq-a"><p>Cyber Insurability Assurance (Offering 02 on our home page) is priced and scoped for owner-operated Canadian businesses preparing for cyber insurance. The PQC Readiness Program (Offering 01) is a separate enterprise offering with its own scope, pricing, team and rules of engagement, delivered to organizations in the US, Canada and worldwide. Our other cybersecurity assessments are listed on the home page.</p></div></div>
           <div class="faq-item"><button class="faq-q" type="button">Do we need to finish discovery before we can plan?</button><div class="faq-a"><p>No. Discovery and planning overlap. We start from what you already know, run discovery in priority order and let the findings sharpen the plan. The Executive Briefing and Tabletop works even before any inventory exists.</p></div></div>
           <div class="faq-item"><button class="faq-q" type="button">Will you recommend specific vendors or products?</button><div class="faq-a"><p>We write vendor-neutral technical requirements and evaluation criteria, and we score vendor answers against them. We do not resell products or accept vendor commissions, so a recommendation is based on fit to your requirements, not on who pays us.</p></div></div>
@@ -630,7 +633,7 @@
             <div class="detail"><i data-lucide="mail"></i> contact@laurelshield.com</div>
             <div class="detail"><i data-lucide="phone"></i> +1 (403) 966-8833</div>
             <div class="detail"><i data-lucide="map-pin"></i> Calgary, Alberta · Philadelphia, Pennsylvania · Remote worldwide</div>
-            <div style="margin-top:22px;"><a class="btn btn-outline btn-sm" href="/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.2.pdf" download><i data-lucide="file-down" style="width:16px;height:16px;"></i> Program Profile (PDF)</a></div>
+            <div style="margin-top:22px;"><a class="btn btn-outline btn-sm" href="/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.3.pdf" download><i data-lucide="file-down" style="width:16px;height:16px;"></i> Program Profile (PDF)</a></div>
           </div>
           <div class="reveal" data-delay="1">
             <form id="pqc-form" novalidate>
@@ -698,7 +701,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <img src="/images/laurelshield-logo.png" alt="Laurelshield">
-          <p>Independent cybersecurity consulting from Calgary, Alberta and Philadelphia, Pennsylvania. The PQC Readiness Program serves enterprises and public-sector organizations in the United States, Canada and worldwide.</p>
+          <p><strong style="color:#fff;">Secure for what's next.</strong> Independent cybersecurity consulting from Calgary, Alberta and Philadelphia, Pennsylvania. The PQC Readiness Program serves enterprises and public-sector organizations in the United States, Canada and worldwide.</p>
         </div>
         <div>
           <h4>PQC Program</h4>
@@ -712,9 +715,10 @@
         <div>
           <h4>Resources</h4>
           <ul>
-            <li><a href="/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.2.pdf" download>Program profile (PDF)</a></li>
+            <li><a href="/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.3.pdf" download>Program profile (PDF)</a></li>
             <li><a href="/#cia">Offering 02: Cyber Insurability Assurance</a></li>
             <li><a href="/#assessments">All cybersecurity assessments</a></li>
+            <li><a href="/#offensive">Offering 03: Offensive Security &amp; Agentic AI Testing</a></li>
           </ul>
         </div>
         <div>
