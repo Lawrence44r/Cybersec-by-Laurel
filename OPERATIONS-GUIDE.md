@@ -1211,6 +1211,89 @@ A separate enterprise service (US, Canada and global clients), kept apart from t
 | We attack it so they can't. | Home Offering 03 (Penetration Testing & Offensive Security) panel; PDF page 10 |
 | Test the agents before they act. | Home Offering 03, Agentic AI card; PDF page 10 |
 
-**Images** are original abstract artwork generated for the brand (`public/images/art/`, 1600x900 JPEG): `art-pqc-lattice`, `art-insurability-shield`, `art-assessment-heatmap`, `art-offensive-reticle`, `art-agentic-ai`, `art-horizon`. To swap in a photograph, replace the file with the same name (keep roughly 16:9, 200 KB or less, dark with purple highlights so the overlay text stays readable).
+**Images (superseded by Appendix C, which replaces them with photographs)** were original abstract artwork generated for the brand (`public/images/art/`, 1600x900 JPEG): `art-pqc-lattice`, `art-insurability-shield`, `art-assessment-heatmap`, `art-offensive-reticle`, `art-agentic-ai`, `art-horizon`. To swap in a photograph, replace the file with the same name (keep roughly 16:9, 200 KB or less, dark with purple highlights so the overlay text stays readable).
 
 **Offering 03** lives in `#offensive` on `index.html` (panel, two cards, rules strip) and has two contact-form options (`Agentic AI Penetration Testing`, `Penetration Testing / Offensive Security`). Its scope, rules and the 4-hour critical-finding notice are drafted copy: confirm them before relying on them. No price is shown; quotes are scoped after a call. CTA links use `data-prefill` plus one `addEventListener` script because the site's CSP blocks inline `onclick`.
+
+
+---
+
+## Appendix C. Photography and effects (added December 2026)
+
+Photographs replace the generated artwork and the old canvas hero. They were chosen by hand from the eight photo folders in `PQC Consultant\Photos\downloads` and converted to WebP (800 px and 1800 px wide, about 4.2 MB for all 54 files). Only the first hero image loads before the page is interactive; the other four hero slides load after the page has finished.
+
+| Item | Where |
+|---|---|
+| Styles | `public/css/photos.css` (linked from `index.html` and `pqc-readiness.html`; bump the `?v=` number after editing so browsers fetch the new file) |
+| Effects script | `public/js/photos.js` (no dependencies; `addEventListener` only, so it works under the site's CSP) |
+| Hero | Five crossfading photographs, one per offering tile. Hovering or focusing a tile shows its photograph; otherwise they advance every 7 seconds while the hero is on screen. The old `<canvas>` animation and `nyc-night.jpg` are no longer used |
+| Other effects | Scroll-progress bar, slow zoom on the hero, scroll parallax on panels (`data-speed`), image settle-in on reveal, light sweep on hover, 3D tilt on the insurability journey cards (mouse only), count-up on the hero numbers, pointer spotlight on the hero |
+| Accessibility | Every effect stops under `prefers-reduced-motion`; decorative photographs have empty `alt`; informative ones are described |
+| Retired | `public/images/art/*.jpg` and `public/nyc-night.jpg` are no longer referenced and can be deleted |
+
+**To swap a photograph:** run it through the same sizes (800 and 1800 px wide, WebP, quality about 70), save as `<name>-800.webp` and `<name>-1800.webp` in `public/images/photos/` and keep the name. Because images are cached for 30 days as immutable, give a changed photograph a new name instead of overwriting the old one.
+
+**Photo sources.** All photographs came from the user's own download folders (Unsplash, Pexels and NASA files). Confirm each licence before relying on it commercially; the filenames below are the originals.
+
+| Web file (`public/images/photos/`) | Source photo | Used for |
+
+|---|---|---|
+
+| `hero-skyline-800/1800.webp` | `unsplash-long-exposure-light-trails-on-a-highway-before-the-new--JHN1-mpgXjo.jpg` | Home hero (slide 1) |
+
+| `hero-pqc-800/1800.webp` | `unsplash-an-abstract-image-of-a-circle-with-balls-TBBdm-zbQ04.jpg` | Home hero (PQC slide); PQC page hero |
+
+| `hero-insurance-800/1800.webp` | `unsplash-person-walking-on-street-and-holding-umbrella-while-rai-GXEZuWo5m4I.jpg` | Home hero (insurance slide); Offering 02 banner |
+
+| `hero-offensive-800/1800.webp` | `pexels-side-profile-of-a-man-in-a-hoodie-surrounded-by-red-cod-5952651.jpg` | Home hero (offensive slide) |
+
+| `hero-assess-800/1800.webp` | `unsplash-a-control-room-filled-with-lots-of-electronic-equipment-2CakbXfm_gM.jpg` | Home hero (assessments slide) |
+
+| `panel-assess-800/1800.webp` | `pexels-team-analyzing-graphs-and-data-during-a-business-meetin-7868972.jpg` | Home Assessments panel |
+
+| `panel-pqc-800/1800.webp` | `unsplash-a-blurry-photo-of-a-blue-object-in-the-dark-QwbLUL8vBqM.jpg` | Home Offering 01 panel |
+
+| `panel-offensive-800/1800.webp` | `unsplash-man-wearing-red-hoodie-RChZT-JlI9g.jpg` | Home Offering 03 panel (left edge extended with black) |
+
+| `cia-drizzle-800/1800.webp` | `unsplash-grayscale-photography-of-umbrella-HfPGnp80wzA.jpg` | Home consultation bar |
+
+| `story-paperwork-800/1800.webp` | `unsplash-stack-of-papers-marked-with-colorful-sticky-tabs-81ikZZG7_AA.jpg` | Home insurability journey, step 1 |
+
+| `story-verify-800/1800.webp` | `unsplash-four-business-people-talking-in-a-modern-office-lobby-ULh4MH-VxwI.jpg` | Home insurability journey, step 2 |
+
+| `story-renewal-800/1800.webp` | `unsplash-man-in-white-dress-shirt-sitting-beside-woman-in-black--376KN_ISplE.jpg` | Home insurability journey, step 3 |
+
+| `ev-controls-800/1800.webp` | `unsplash-a-close-up-of-a-device-QpVVK9oY6uA.jpg` | Home evidence mosaic |
+
+| `ev-gauges-800/1800.webp` | `unsplash-a-close-up-of-a-control-panel-AGQZprOABgQ.jpg` | Home evidence mosaic |
+
+| `ev-team-800/1800.webp` | `pexels-high-angle-shot-of-diverse-hands-together-over-a-desk-w-7792845.jpg` | Home evidence mosaic |
+
+| `pqc-boardroom-800/1800.webp` | `unsplash-rectangular-brown-wooden-table-with-chair-lot-inside-bu-0sT9YhNgSEs.jpg` | PQC model 01 (home and PQC page) |
+
+| `pqc-discovery-800/1800.webp` | `unsplash-closeup-photo-of-eyeglasses-w7ZyuGYNpRQ.jpg` | PQC model 02; PQC "see" card |
+
+| `pqc-datacenter-800/1800.webp` | `pexels-detailed-image-of-a-server-rack-with-glowing-lights-in--1148820.jpg` | PQC model 03 |
+
+| `pqc-workshop-800/1800.webp` | `unsplash-person-writing-on-white-paper-qC2n6RQU4Vw.jpg` | PQC model 04 |
+
+| `pqc-keypad-800/1800.webp` | `unsplash-black-and-gray-control-panel-YriuRFYUP0I.jpg` | Home "Why now" feature (cropped to remove a brand name); PQC "recorded today" card |
+
+| `band-dusk-800/1800.webp` | `unsplash-vibrant-cityscape-with-illuminated-skyscrapers-at-night-tfEAXoEJCYU.jpg` | Home statement band |
+
+| `off-chess-800/1800.webp` | `pexels-a-robotic-arm-plays-chess-against-a-human-symbolizing-a-8438944.jpg` | Home Agentic AI card |
+
+| `off-server-800/1800.webp` | `pexels-an-it-professional-operates-a-computer-in-a-server-room-37605911.jpg` | Home penetration-testing card |
+
+| `off-swarm-800/1800.webp` | `unsplash-a-large-flock-of-birds-flying-over-a-field-b7MZ6iGIoSI.jpg` | Home multi-agent band (purple duotone) |
+
+| `contact-earth-800/1800.webp` | `nasa-night-earth-observation-taken-by-the-expedition-25-crew-iss025e009858.jpg` | Home contact backdrop; PQC regions band (bottom strip cropped) |
+
+
+
+| `pqc-fiber-800/1800.webp` | `pexels-fiber-optical-device-with-similar-bright-connectors-wit-4280696.jpg` | PQC discovery band |
+
+
+| `pqc-cern-800/1800.webp` | `pexels-a-close-up-view-inside-cern-s-large-hadron-collider-in--6855582.jpg` | PQC "standards" card |
+
+Not used on purpose: photographs of people in Guy Fawkes or skull masks (they tie the brand to hacktivism and a hooded-criminal look that does not suit an authorized-testing practice).

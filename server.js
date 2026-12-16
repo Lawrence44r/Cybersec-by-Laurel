@@ -83,8 +83,7 @@ app.use((req, res, next) => {
     res.setHeader('Link', [
       '<https://fonts.googleapis.com>; rel=preconnect',
       '<https://fonts.gstatic.com>; rel=preconnect; crossorigin',
-      '<https://unpkg.com>; rel=preconnect',
-      '</nyc-night.jpg>; rel=preload; as=image'
+      '<https://unpkg.com>; rel=preconnect'
     ].join(', '));
   }
   next();

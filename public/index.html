@@ -59,7 +59,7 @@
   <meta property="og:description" content="Defend the future. Prove it today. Enterprise PQC readiness, cyber insurability assurance, cybersecurity assessments, and penetration testing for agentic AI and the enterprise.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://security.laurelshield.com">
-  <meta property="og:image" content="https://security.laurelshield.com/og-image.png">
+  <meta property="og:image" content="https://security.laurelshield.com/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Laurelshield: Cybersecurity consulting and assessments">
@@ -70,7 +70,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cyber Insurance Readiness | Laurelshield">
   <meta name="twitter:description" content="We independently verify your cyber-insurance control claims and document the evidence before your broker submits your application. Owner-operated SMEs, across Canada.">
-  <meta name="twitter:image" content="https://security.laurelshield.com/og-image.png">
+  <meta name="twitter:image" content="https://security.laurelshield.com/og-image.jpg">
   <meta name="twitter:image:alt" content="Laurelshield: Cyber Insurance Readiness Consulting">
 
   <!-- DNS Prefetch & Preconnect for faster loading (Core Web Vitals / SEO) -->
@@ -82,7 +82,7 @@
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
 
   <!-- Preload critical assets -->
-  <link rel="preload" href="/nyc-night.jpg" as="image" type="image/jpeg">
+  <link rel="preload" as="image" href="/images/photos/hero-skyline-1800.webp" imagesrcset="/images/photos/hero-skyline-800.webp 800w, /images/photos/hero-skyline-1800.webp 1800w" imagesizes="100vw" fetchpriority="high">
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" as="style">
 
   <!-- Fonts: body/heading font is the Microsoft Fluent UI / Azure Portal system stack
@@ -380,18 +380,18 @@
       background: var(--accent-orange); color: #FFFFFF;
     }
     .btn-primary:hover {
-      background: #FFFFFF; color: #FFFFFF;
+      background: #FFFFFF; color: #B026FF;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); transform: translateY(-1px);
     }
     .btn-ai-experts:hover {
-      background: #FFFFFF !important; color: #FFFFFF !important;
+      background: #FFFFFF !important; color: #B026FF !important;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); transform: translateY(-1px);
     }
     .btn-send-inquiry {
-      background: #FFFFFF !important; color: #FFFFFF !important;
+      background: #B026FF !important; color: #FFFFFF !important;
     }
     .btn-send-inquiry:hover {
-      background: #FFFFFF !important; color: #FFFFFF !important;
+      background: #FFFFFF !important; color: #B026FF !important;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); transform: translateY(-1px);
     }
     .btn-send-inquiry.form-valid:hover {
@@ -1170,6 +1170,7 @@
     .off-rules p { font-size: 14px; color: rgba(255,255,255,0.88); line-height: 1.55; }
     @media (max-width: 700px) { .fp::before { background: rgba(4,2,10,0.82); } .fp { min-height: 380px; } .stmt { padding: 80px 0; } .off-grid { grid-template-columns: 1fr; } }
   </style>
+  <link rel="stylesheet" href="/css/photos.css?v=1">
 </head>
 <body itemscope itemtype="https://schema.org/WebPage">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -1207,7 +1208,13 @@
     <!-- ========== HERO ========== -->
     <section class="hero" id="hero">
       <div class="hero-bg" aria-hidden="true">
-        <canvas id="hero-canvas" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
+        <div class="hero-slides" aria-hidden="true">
+          <figure class="hero-slide is-active" style="--c:#182237;--pos:50% 62%;--x0:0%;--y0:0%;--x1:-1.5%;--y1:-1%"><img src="/images/photos/hero-skyline-1800.webp" srcset="/images/photos/hero-skyline-800.webp 800w, /images/photos/hero-skyline-1800.webp 1800w" sizes="100vw" alt="" width="1800" height="1200" fetchpriority="high" decoding="async"></figure>
+          <figure class="hero-slide" style="--c:#5a3966;--pos:60% 50%;--x0:-1%;--y0:0%;--x1:1.5%;--y1:0%"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-srcset="/images/photos/hero-pqc-800.webp 800w, /images/photos/hero-pqc-1800.webp 1800w" sizes="100vw" alt="" width="1800" height="864" decoding="async"></figure>
+          <figure class="hero-slide" style="--c:#514540;--pos:50% 52%;--x0:1%;--y0:1%;--x1:-1%;--y1:-1%"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-srcset="/images/photos/hero-insurance-800.webp 800w, /images/photos/hero-insurance-1800.webp 1800w" sizes="100vw" alt="" width="1800" height="1200" decoding="async"></figure>
+          <figure class="hero-slide" style="--c:#31373b;--pos:50% 40%;--x0:0%;--y0:0%;--x1:1.5%;--y1:-1%"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-srcset="/images/photos/hero-offensive-800.webp 800w, /images/photos/hero-offensive-1800.webp 1800w" sizes="100vw" alt="" width="1800" height="1202" decoding="async"></figure>
+          <figure class="hero-slide" style="--c:#73776d;--pos:50% 50%;--x0:-1%;--y0:-1%;--x1:1%;--y1:1%"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-srcset="/images/photos/hero-assess-800.webp 800w, /images/photos/hero-assess-1800.webp 1800w" sizes="100vw" alt="" width="1800" height="1350" decoding="async"></figure>
+        </div>
         <div class="hero-orb hero-orb-1"></div>
         <div class="hero-orb hero-orb-2"></div>
         <div class="hero-orb hero-orb-3"></div>
@@ -1219,6 +1226,8 @@
         <div class="hero-scanline"></div>
       </div>
       <div class="hero-gradient" aria-hidden="true"></div>
+      <div class="hero-spot" aria-hidden="true"></div>
+      <div class="hero-slide-label" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="container hero-content wide">
         <div class="hero-badge"><i data-lucide="shield-check" style="width:16px;height:16px;color:#B026FF;"></i> Independent cybersecurity consulting &middot; Canada &middot; US &middot; Global</div>
         <h1 class="hero-title hero-headline">
@@ -1228,7 +1237,7 @@
         <p class="hero-typed"><span id="typed-output" class="typed-text" aria-live="polite"></span><span class="typed-cursor" aria-hidden="true"></span></p>
         <p class="hero-subtitle" style="-webkit-text-fill-color:#FFFFFF;background:none;color:#FFFFFF;"><strong>Three offerings and a full line of cybersecurity assessments.</strong> Post-quantum readiness, cyber insurability assurance, and penetration testing for agentic AI and the enterprise. We verify, document and prove. Independent by design: we don't sell insurance and we don't resell security products.</p>
         <div class="ofr-tiles">
-          <article class="ofr-tile ofr-1">
+          <article class="ofr-tile ofr-1" data-slide="1">
             <div><span class="ofr-tag ofr-tag-solid">Offering 01</span></div>
             <h2>Enterprise PQC Readiness Program</h2>
             <div class="ofr-for">Enterprises &amp; public sector &middot; US &middot; Canada &middot; Global</div>
@@ -1237,7 +1246,7 @@
             <a href="/pqc-readiness.html" class="btn btn-primary" style="background:#B026FF;color:#FFFFFF;border:2px solid #B026FF;font-weight:700;">Explore the PQC Program <i data-lucide="arrow-right" style="width:18px;height:18px;"></i></a>
             <a href="/downloads/Laurelshield-PQC-Readiness-Program-Profile-v1.3.pdf" class="ofr-link" download>Download the program profile (PDF)</a>
           </article>
-          <article class="ofr-tile ofr-2">
+          <article class="ofr-tile ofr-2" data-slide="2">
             <div><span class="ofr-tag ofr-tag-solid">Offering 02</span></div>
             <h2>Cyber Insurability Assurance</h2>
             <div class="ofr-for">Owner-operated Canadian businesses</div>
@@ -1246,7 +1255,7 @@
             <a href="#cia" class="btn btn-primary" style="background:#B026FF;color:#FFFFFF;border:2px solid #B026FF;font-weight:700;">Explore Insurability Assurance <i data-lucide="arrow-down" style="width:18px;height:18px;"></i></a>
             <a href="#quiz" class="ofr-link">Take the free Insurability Snapshot</a>
           </article>
-          <article class="ofr-tile ofr-3">
+          <article class="ofr-tile ofr-3" data-slide="3">
             <div><span class="ofr-tag ofr-tag-solid">Offering 03</span></div>
             <h2>Penetration Testing &amp; Offensive Security</h2>
             <div class="ofr-for">Incl. Agentic AI &middot; Canada &middot; US &middot; Global</div>
@@ -1255,7 +1264,7 @@
             <a href="#offensive" class="btn btn-primary" style="background:#B026FF;color:#FFFFFF;border:2px solid #B026FF;font-weight:700;">Explore Offensive Security <i data-lucide="arrow-down" style="width:18px;height:18px;"></i></a>
             <a href="#agentic" class="ofr-link">Test your AI agents</a>
           </article>
-          <article class="ofr-tile">
+          <article class="ofr-tile" data-slide="4">
             <div><span class="ofr-tag">Cybersecurity Assessments</span></div>
             <h2>Every assessment, in one place</h2>
             <div class="ofr-for">Standalone or as part of an offering</div>
@@ -1275,8 +1284,8 @@
         </div>
         <p class="hero-phone">Talk to a person: <a href="tel:+14039668833">(403) 966-8833</a> &middot; <a href="#contact">book a free scoping call</a></p>
         <div class="hero-trust">
-          <div class="trust-item"><div class="trust-number">3</div><div class="trust-label">Offerings</div></div>
-          <div class="trust-item"><div class="trust-number">7</div><div class="trust-label">Cybersecurity Assessments</div></div>
+          <div class="trust-item"><div class="trust-number" data-count="3">3</div><div class="trust-label">Offerings</div></div>
+          <div class="trust-item"><div class="trust-number" data-count="7">7</div><div class="trust-label">Cybersecurity Assessments</div></div>
           <div class="trust-item"><div class="trust-number">CA &middot; US &middot; Global</div><div class="trust-label">Remote-First Delivery</div></div>
           <div class="trust-item"><div class="trust-number">Independent</div><div class="trust-label">No Insurance or Product Sales</div></div>
         </div>
@@ -1286,13 +1295,29 @@
     <!-- ========== CYBERSECURITY ASSESSMENTS (ALL) ========== -->
     <section class="section" id="assessments" style="background: linear-gradient(180deg, #000000, #0A0A0F, #000000); border-top:1px solid rgba(255,255,255,0.12);" aria-label="All cybersecurity assessments">
       <div class="container">
-        <div class="fp reveal" style="background-image:url('/images/art/art-assessment-heatmap.jpg')">
+        <div class="fp fp-ph reveal">
+          <div class="fp-bg" data-speed="0.07" aria-hidden="true"><img src="/images/photos/panel-assess-1800.webp" srcset="/images/photos/panel-assess-800.webp 800w, /images/photos/panel-assess-1800.webp 1800w" sizes="(max-width: 800px) 100vw, 1200px" alt="" width="1800" height="1201" loading="lazy" decoding="async" style="--pos:78% 45%"></div>
+          <span class="fp-tag" aria-hidden="true">EVIDENCE &middot; ASSESSMENTS</span>
           <div class="fp-inner">
             <span class="ofr-tag">Cybersecurity Assessments</span>
             <h2 class="fp-h">Evidence, not assurances.</h2>
             <p class="fp-p">Every cybersecurity assessment we run, in one place. Seven assessments across insurance, audit, AI, healthcare and post-quantum. Each shows who it is for, what you get, how long it takes and what it costs.</p>
             <a class="fp-link" href="#asm-sra">Compare the assessments <span>&darr;</span></a>
           </div>
+        </div>
+        <div class="ev-grid">
+          <figure class="ph-card reveal">
+            <div class="ph"><div class="ph-par" data-speed="0.05"><img src="/images/photos/ev-controls-1800.webp" srcset="/images/photos/ev-controls-800.webp 800w, /images/photos/ev-controls-1800.webp 1800w" sizes="(max-width: 800px) 100vw, 700px" alt="Close-up of an industrial control panel with lamp-test and backup-control switches" width="1800" height="1111" loading="lazy" decoding="async" style="--pos:50% 55%"></div></div>
+            <figcaption class="ph-cap"><span class="k">Controls tested</span><strong>Tested, not just listed.</strong><span class="s">We check that each control works in practice, then keep the evidence an auditor or underwriter can ask for.</span></figcaption>
+          </figure>
+          <figure class="ph-card reveal" data-delay="1">
+            <div class="ph"><img src="/images/photos/ev-gauges-1800.webp" srcset="/images/photos/ev-gauges-800.webp 800w, /images/photos/ev-gauges-1800.webp 1800w" sizes="(max-width: 800px) 100vw, 500px" alt="Analog gauges and indicator lights on a control panel" width="1800" height="1013" loading="lazy" decoding="async" style="--pos:60% 50%"></div>
+            <figcaption class="ph-cap"><span class="k">Evidence measured</span><strong>Every claim gets a grade.</strong></figcaption>
+          </figure>
+          <figure class="ph-card reveal" data-delay="2">
+            <div class="ph"><img src="/images/photos/ev-team-1800.webp" srcset="/images/photos/ev-team-800.webp 800w, /images/photos/ev-team-1800.webp 1800w" sizes="(max-width: 800px) 100vw, 500px" alt="Colleagues placing their hands together over a desk with laptops and documents" width="1800" height="1200" loading="lazy" decoding="async" style="--pos:50% 45%"></div>
+            <figcaption class="ph-cap"><span class="k">Findings owned</span><strong>A fix list your team can act on.</strong></figcaption>
+          </figure>
         </div>
         <div class="asm-grid">
           <article class="asm-card reveal" id="asm-snapshot">
@@ -1366,7 +1391,9 @@
     <!-- ========== ENTERPRISE OFFERING: PQC READINESS PROGRAM ========== -->
     <section class="section" id="enterprise-pqc" style="background: linear-gradient(180deg, var(--bg-primary), #0A0A0F, var(--bg-primary)); border-top:1px solid rgba(176,38,255,0.35); border-bottom:1px solid rgba(176,38,255,0.35);" aria-label="Offering 01: Enterprise PQC Readiness Program for the United States, Canada and global clients">
       <div class="container">
-        <div class="fp reveal" style="background-image:url('/images/art/art-pqc-lattice.jpg')">
+        <div class="fp fp-ph reveal">
+          <div class="fp-bg" data-speed="0.07" aria-hidden="true"><img src="/images/photos/panel-pqc-1800.webp" srcset="/images/photos/panel-pqc-800.webp 800w, /images/photos/panel-pqc-1800.webp 1800w" sizes="(max-width: 800px) 100vw, 1200px" alt="" width="1800" height="1265" loading="lazy" decoding="async" style="--pos:62% 50%"></div>
+          <span class="fp-tag" aria-hidden="true">OFFERING 01 &middot; PQC</span>
           <div class="fp-inner">
             <span class="ofr-tag ofr-tag-solid">Offering 01</span> <span class="ofr-tag">Enterprise &middot; US &middot; Canada &middot; Global</span>
             <h2 class="fp-h">Defend the future. Prove it today.</h2>
@@ -1374,8 +1401,23 @@
             <a class="fp-link" href="/pqc-readiness.html">Explore the PQC Readiness Program <span>&rarr;</span></a>
           </div>
         </div>
+        <div class="feat reveal">
+          <div class="ph"><div class="ph-par" data-speed="0.06"><img src="/images/photos/pqc-keypad-1800.webp" srcset="/images/photos/pqc-keypad-800.webp 800w, /images/photos/pqc-keypad-1800.webp 1800w" sizes="(max-width: 860px) 100vw, 640px" alt="A fingertip pressing digits on the keypad of a small safe" width="1800" height="2180" loading="lazy" decoding="async" style="--pos:90% 50%"></div></div>
+          <div class="feat-body">
+            <span class="ofr-tag" style="align-self:flex-start;">Why now</span>
+            <h3>Recorded today, readable later.</h3>
+            <p>Adversaries can collect encrypted traffic and archives now and decrypt them once a capable quantum computer exists. Data that must stay secret for a decade is already exposed to that risk.</p>
+            <ul>
+              <li>NIST finalized the first post-quantum standards in 2024 (FIPS 203, 204 and 205)</li>
+              <li>Most organizations do not know where their cryptography lives</li>
+              <li>The inventory, not the algorithm, decides your timeline</li>
+            </ul>
+            <a class="fp-link" href="/pqc-readiness.html#why-now" style="align-self:flex-start;margin-top:14px;">Why the inventory comes first <span>&rarr;</span></a>
+          </div>
+        </div>
         <div class="solutions-grid">
           <div class="card solution-card reveal" data-delay="1">
+            <div class="card-ph ph"><img src="/images/photos/pqc-boardroom-1800.webp" srcset="/images/photos/pqc-boardroom-800.webp 800w, /images/photos/pqc-boardroom-1800.webp 1800w" sizes="(max-width: 700px) 90vw, 300px" alt="A bright boardroom with a long table and floor-to-ceiling windows" width="1800" height="1200" loading="lazy" decoding="async" style="--pos:40% 55%"><span class="chip-n">MODEL 01</span></div>
             <span class="badge badge-blue">2 weeks</span>
             <h3 class="card-title" style="margin-top:16px;">Executive Briefing &amp; Tabletop</h3>
             <div class="solution-price">$9,500 USD flat</div>
@@ -1387,6 +1429,7 @@
             <a href="/pqc-readiness.html#models" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">See Details</a>
           </div>
           <div class="card solution-card reveal" data-delay="2">
+            <div class="card-ph ph"><img src="/images/photos/pqc-discovery-1800.webp" srcset="/images/photos/pqc-discovery-800.webp 800w, /images/photos/pqc-discovery-1800.webp 1800w" sizes="(max-width: 700px) 90vw, 300px" alt="Source code on monitors, seen through a pair of glasses" width="1800" height="1350" loading="lazy" decoding="async" style="--pos:50% 45%"><span class="chip-n">MODEL 02</span></div>
             <span class="badge badge-blue">6 weeks</span>
             <h3 class="card-title" style="margin-top:16px;">PQC Readiness Assessment</h3>
             <div class="solution-price">$38,000 &ndash; $65,000 USD</div>
@@ -1398,6 +1441,7 @@
             <a href="/pqc-readiness.html#models" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">See Details</a>
           </div>
           <div class="card solution-card highlighted reveal" data-delay="3">
+            <div class="card-ph ph"><img src="/images/photos/pqc-datacenter-1800.webp" srcset="/images/photos/pqc-datacenter-800.webp 800w, /images/photos/pqc-datacenter-1800.webp 1800w" sizes="(max-width: 700px) 90vw, 300px" alt="Glowing network ports on a server rack" width="1800" height="1201" loading="lazy" decoding="async" style="--pos:50% 50%"><span class="chip-n">MODEL 03</span></div>
             <span class="badge badge-orange">12 weeks</span>
             <h3 class="card-title" style="margin-top:16px;">PQC Roadmap &amp; Architecture</h3>
             <div class="solution-price">$95,000 &ndash; $165,000 USD</div>
@@ -1409,6 +1453,7 @@
             <a href="/pqc-readiness.html#models" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">See Details</a>
           </div>
           <div class="card solution-card reveal" data-delay="4">
+            <div class="card-ph ph"><img src="/images/photos/pqc-workshop-1800.webp" srcset="/images/photos/pqc-workshop-800.webp 800w, /images/photos/pqc-workshop-1800.webp 1800w" sizes="(max-width: 700px) 90vw, 300px" alt="Hands sketching a wireframe on paper beside a laptop" width="1800" height="1200" loading="lazy" decoding="async" style="--pos:45% 50%"><span class="chip-n">MODEL 04</span></div>
             <span class="badge badge-blue">6&ndash;12 months</span>
             <h3 class="card-title" style="margin-top:16px;">PQC Program Partner</h3>
             <div class="solution-price">$18,000 &ndash; $32,000 / mo USD</div>
@@ -1429,7 +1474,8 @@
     </section>
 
     <!-- ========== OFFERING 02: CYBER INSURABILITY ASSURANCE ========== -->
-    <section class="ofr-banner" id="cia" aria-label="Offering 02: Cyber Insurability Assurance" style="background-image: linear-gradient(90deg, rgba(4,2,10,0.93) 0%, rgba(4,2,10,0.6) 55%, rgba(4,2,10,0.2) 100%), url('/images/art/art-insurability-shield.jpg'); background-size: cover; background-position: right center;">
+    <section class="ofr-banner ofr-ph" id="cia" aria-label="Offering 02: Cyber Insurability Assurance">
+      <div class="ofr-bg" data-speed="0.07" aria-hidden="true"><img src="/images/photos/hero-insurance-1800.webp" srcset="/images/photos/hero-insurance-800.webp 800w, /images/photos/hero-insurance-1800.webp 1800w" sizes="100vw" alt="" width="1800" height="1200" loading="lazy" decoding="async" style="--pos:50% 62%"></div>
       <div class="container ofr-banner-inner">
         <div class="reveal">
           <span class="ofr-tag ofr-tag-solid">Offering 02</span> <span class="ofr-tag">Owner-operated Canadian businesses</span>
@@ -1439,6 +1485,40 @@
         <div class="ofr-banner-ctas reveal" data-delay="2">
           <a href="#quiz" class="btn btn-primary" style="background:#B026FF;color:#FFFFFF;border:2px solid #B026FF;font-weight:700;"><i data-lucide="shield-check" style="width:18px;height:18px;"></i> Free Insurability Snapshot</a>
           <a href="#pricing" class="btn btn-outline" style="border:2px solid rgba(255,255,255,0.5);color:#FFFFFF;">Pricing from $295 CAD</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== OFFERING 02: THE JOURNEY ========== -->
+    <section class="story-sec" id="insurability-story" aria-label="From paperwork to proof: how a cyber insurability engagement runs">
+      <div class="container">
+        <div class="story-head reveal">
+          <span class="ofr-tag">Offering 02 &middot; The journey</span>
+          <h2>From paperwork to proof.</h2>
+          <p>Most renewals start with a stack of answers nobody can back up. We turn them into evidence your broker can submit.</p>
+        </div>
+        <div class="story-grid">
+          <div class="story-item reveal">
+            <figure class="story-card ph-card ph-tilt">
+              <div class="ph"><img src="/images/photos/story-paperwork-1800.webp" srcset="/images/photos/story-paperwork-800.webp 800w, /images/photos/story-paperwork-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 400px" alt="A tall stack of paper documents marked with colorful sticky tabs" width="1800" height="1200" loading="lazy" decoding="async" style="--pos:50% 50%"></div>
+              <span class="story-n" aria-hidden="true">01</span>
+              <figcaption class="ph-cap"><span class="k">The questionnaire</span><strong>A questionnaire is not evidence.</strong><span class="s">Dozens of answers, none of them proven.</span></figcaption>
+            </figure>
+          </div>
+          <div class="story-item reveal" data-delay="1">
+            <figure class="story-card ph-card ph-tilt">
+              <div class="ph"><img src="/images/photos/story-verify-1800.webp" srcset="/images/photos/story-verify-800.webp 800w, /images/photos/story-verify-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 400px" alt="Four business colleagues in conversation, seen from above in a bright lobby" width="1800" height="1013" loading="lazy" decoding="async" style="--pos:55% 50%"></div>
+              <span class="story-n" aria-hidden="true">02</span>
+              <figcaption class="ph-cap"><span class="k">The verification</span><strong>We check the controls behind the answers.</strong><span class="s">Each claim is tested against real evidence and graded from 0 to 5.</span></figcaption>
+            </figure>
+          </div>
+          <div class="story-item reveal" data-delay="2">
+            <figure class="story-card ph-card ph-tilt">
+              <div class="ph"><img src="/images/photos/story-renewal-1800.webp" srcset="/images/photos/story-renewal-800.webp 800w, /images/photos/story-renewal-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 400px" alt="Two colleagues celebrating with a high five over a laptop at a table" width="1800" height="1200" loading="lazy" decoding="async" style="--pos:45% 40%"></div>
+              <span class="story-n" aria-hidden="true">03</span>
+              <figcaption class="ph-cap"><span class="k">The submission</span><strong>Your broker submits proof, not promises.</strong><span class="s">A package built to survive underwriting scrutiny, with evidence that stays current.</span></figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -1459,7 +1539,8 @@
     </section>
 
     <!-- ========== CONSULTATION CTA BAR ========== -->
-    <section class="cta-bar">
+    <section class="cta-bar cta-ph">
+      <div class="cta-bg" aria-hidden="true"><img src="/images/photos/cia-drizzle-1800.webp" srcset="/images/photos/cia-drizzle-800.webp 800w, /images/photos/cia-drizzle-1800.webp 1800w" sizes="100vw" alt="" width="1800" height="1200" loading="lazy" decoding="async" style="--pos:60% 40%"></div>
       <div class="container cta-bar-inner">
         <div class="cta-bar-text">
           <h3 style="font-size:2.6em;color:#FFFFFF;">Could You Prove Your Controls to an Underwriter Today?</h3>
@@ -1748,7 +1829,8 @@
 
     <!-- ========== FAQ ========== -->
     <!-- ========== STATEMENT BAND ========== -->
-    <section class="stmt" aria-label="Break it before they do. Prove it before they ask." style="background-image:url('/images/art/art-horizon.jpg')">
+    <section class="stmt stmt-ph" aria-label="Break it before they do. Prove it before they ask.">
+      <div class="stmt-bg" data-speed="0.1" aria-hidden="true"><img src="/images/photos/band-dusk-1800.webp" srcset="/images/photos/band-dusk-800.webp 800w, /images/photos/band-dusk-1800.webp 1800w" sizes="100vw" alt="" width="1800" height="1201" loading="lazy" decoding="async" style="--pos:50% 78%"></div>
       <div class="container stmt-inner reveal">
         <h2 class="stmt-h">Break it before they do.<br><span>Prove it before they ask.</span></h2>
         <p class="stmt-p">Attackers test your defenses without permission. Underwriters, auditors and boards test your evidence without warning. We do both first, under written authorization, so you hear it from us.</p>
@@ -1759,7 +1841,9 @@
     <!-- ========== OFFERING 03: PENETRATION TESTING & OFFENSIVE SECURITY ========== -->
     <section class="section" id="offensive" style="background: linear-gradient(180deg, #000000, #0A0A0F, #000000);" aria-label="Offering 03: Penetration testing and offensive security, including agentic AI">
       <div class="container">
-        <div class="fp reveal" style="background-image:url('/images/art/art-offensive-reticle.jpg')">
+        <div class="fp fp-ph reveal">
+          <div class="fp-bg" data-speed="0.07" aria-hidden="true"><img src="/images/photos/panel-offensive-1800.webp" srcset="/images/photos/panel-offensive-800.webp 800w, /images/photos/panel-offensive-1800.webp 1800w" sizes="(max-width: 800px) 100vw, 1200px" alt="" width="1800" height="774" loading="lazy" decoding="async" style="--pos:100% 45%"></div>
+          <span class="fp-tag" aria-hidden="true">OFFERING 03 &middot; OFFENSIVE</span>
           <div class="fp-inner">
             <span class="ofr-tag ofr-tag-solid">Offering 03</span> <span class="ofr-tag">Penetration testing &middot; Offensive security &middot; Agentic AI</span>
             <h2 class="fp-h">We attack it so they can't.</h2>
@@ -1769,7 +1853,7 @@
         </div>
         <div class="off-grid">
           <article class="off-card reveal" id="agentic">
-            <div class="off-img" style="background-image:url('/images/art/art-agentic-ai.jpg');background-position:70% center;"></div>
+            <div class="off-img ph"><img src="/images/photos/off-chess-1800.webp" srcset="/images/photos/off-chess-800.webp 800w, /images/photos/off-chess-1800.webp 1800w" sizes="(max-width: 700px) 100vw, 560px" alt="A robotic arm and a human hand playing chess against each other" width="1800" height="1201" loading="lazy" decoding="async" style="--pos:55% 45%"></div>
             <div class="off-body">
               <span class="ofr-tag" style="align-self:flex-start;">Agentic AI</span>
               <h3>Test the agents before they act.</h3>
@@ -1785,7 +1869,7 @@
             </div>
           </article>
           <article class="off-card reveal" id="pentest" data-delay="1">
-            <div class="off-img" style="background-image:url('/images/art/art-offensive-reticle.jpg');background-size:210%;background-position:78% 30%;"></div>
+            <div class="off-img ph"><img src="/images/photos/off-server-1800.webp" srcset="/images/photos/off-server-800.webp 800w, /images/photos/off-server-1800.webp 1800w" sizes="(max-width: 700px) 100vw, 560px" alt="A security professional typing at a workstation in a blue-lit server room" width="1800" height="1201" loading="lazy" decoding="async" style="--pos:50% 40%"></div>
             <div class="off-body">
               <span class="ofr-tag" style="align-self:flex-start;">Penetration testing &amp; red team</span>
               <h3>Penetration testing and offensive security.</h3>
@@ -1800,6 +1884,15 @@
               <a href="#contact" class="btn btn-outline" style="border:2px solid rgba(255,255,255,0.5);color:#FFFFFF;" data-prefill="Penetration Testing / Offensive Security">Scope a Penetration Test</a>
             </div>
           </article>
+        </div>
+        <div class="swarm reveal">
+          <div class="ph" aria-hidden="true"><div class="ph-par" data-speed="0.08"><img src="/images/photos/off-swarm-1800.webp" srcset="/images/photos/off-swarm-800.webp 800w, /images/photos/off-swarm-1800.webp 1800w" sizes="100vw" alt="" width="1800" height="912" loading="lazy" decoding="async" style="--pos:62% 40%"></div></div>
+          <div class="swarm-inner">
+            <span class="ofr-tag">Multi-agent systems</span>
+            <h3>One agent is a tool. A swarm is an attack surface.</h3>
+            <p>When agents call other agents, one poisoned instruction can travel the whole chain. We test the chain, not just the model.</p>
+            <a class="fp-link" href="#contact" data-prefill="Agentic AI Penetration Testing">Scope an Agentic AI test <span>&rarr;</span></a>
+          </div>
         </div>
         <div class="off-rules reveal">
           <div><h4>Authorized only</h4><p>Written scope and authorization before any testing. We never test systems you do not own or control.</p></div>
@@ -1827,7 +1920,8 @@
     </section>
 
     <!-- ========== CONTACT / FINAL CTA ========== -->
-    <section class="section contact-section" id="contact" aria-label="Contact Laurelshield for a cyber insurance readiness assessment">
+    <section class="section contact-section contact-ph" id="contact" aria-label="Contact Laurelshield for a cyber insurance readiness assessment">
+      <div class="contact-bg ph" aria-hidden="true"><img src="/images/photos/contact-earth-1800.webp" srcset="/images/photos/contact-earth-800.webp 800w, /images/photos/contact-earth-1800.webp 1800w" sizes="100vw" alt="" width="1800" height="1176" loading="lazy" decoding="async" style="--pos:50% 40%"></div>
       <div class="container">
         <div class="contact-grid">
           <div class="contact-info reveal">
@@ -2875,169 +2969,6 @@
       webglObserver.observe(servicesSection);
     })();
 
-    // ===== Hero Background Animation =====
-    // ===== HERO ANIMATION v4 — Enterprise =====
-    (function() {
-      const canvas = document.getElementById('hero-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let W, H;
-      const CYCLE = 30000;
-      let lastTime = 0;
-      const cityImg = new Image();
-      cityImg.src = '/nyc-night.jpg';
-      let cityReady = false;
-      cityImg.onload = () => { cityReady = true; };
-
-      function resize() {
-        const dpr = Math.min(devicePixelRatio, 2); // cap for performance
-        W = canvas.width = canvas.offsetWidth * dpr;
-        H = canvas.height = canvas.offsetHeight * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      resize();
-      window.addEventListener('resize', resize);
-      const rW = () => W / Math.min(devicePixelRatio, 2);
-      const rH = () => H / Math.min(devicePixelRatio, 2);
-
-      function ease(t) { return t * t * (3 - 2 * t); }
-
-      // ─── Generators ───
-      const HEX = '0123456789ABCDEF';
-      function rH4() { let s=''; for(let i=0;i<4;i++) s+=HEX[Math.floor(Math.random()*16)]; return s; }
-      function rndIPv6() { const s=[]; for(let i=0;i<8;i++) s.push(rH4()); return s.join(':'); }
-      // ─── NYC city + vehicles ───
-      const cars = [];
-      for (let i = 0; i < 90; i++) {
-        cars.push({
-          x: Math.random(), y: 0.5+Math.random()*0.45,
-          vx: (Math.random()-0.5)*0.000025,
-          bright: Math.random()*0.4+0.6,
-          sz: Math.random()*2+2,
-          type: Math.random()>0.35?'head':'tail'
-        });
-      }
-
-      // ─── NYC nightlife — Wall Street grade ───
-      function drawPhase2(t, dt, alpha) {
-        const w = rW(), h = rH();
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
-
-        if (cityReady) {
-          // Cover-fit with pixel-perfect scaling
-          const iA = cityImg.naturalWidth/cityImg.naturalHeight, cA = w/h;
-          let dW,dH,dX,dY;
-          if (cA>iA) { dW=w; dH=w/iA; dX=0; dY=(h-dH)/2; }
-          else { dH=h; dW=h*iA; dX=(w-dW)/2; dY=0; }
-          // Very slow cinematic drift
-          const panX = Math.sin(t*0.00003)*w*0.008;
-          const panY = Math.cos(t*0.000025)*h*0.005;
-          ctx.drawImage(cityImg, dX+panX-4, dY+panY-4, dW+8, dH+8);
-
-          // Gentle contrast/brightness lift
-          ctx.globalCompositeOperation = 'screen';
-          ctx.fillStyle = 'rgba(12,10,20,0.08)';
-          ctx.fillRect(0,0,w,h);
-          ctx.globalCompositeOperation = 'source-over';
-
-          // Subtle window shimmer
-          ctx.globalCompositeOperation = 'lighter';
-          for (let i = 0; i < 40; i++) {
-            const seed = (Math.floor(t/150)*31+i*97)%1000;
-            const lx = (seed%100)/100*w;
-            const ly = ((seed*7)%55)/100*h;
-            const fl = 0.08 + Math.sin(t*0.0015+i*4.7)*0.05;
-            const lr = 2+((seed%4));
-            const lg = ctx.createRadialGradient(lx,ly,0,lx,ly,lr);
-            lg.addColorStop(0,`rgba(255,252,245,${fl})`);
-            lg.addColorStop(1,'rgba(255,252,245,0)');
-            ctx.fillStyle = lg;
-            ctx.fillRect(lx-lr,ly-lr,lr*2,lr*2);
-          }
-          ctx.globalCompositeOperation = 'source-over';
-        } else {
-          ctx.fillStyle = '#000000';
-          ctx.fillRect(0,0,w,h);
-        }
-
-        // Vehicle lights — blinding white headlights, red tails
-        ctx.globalCompositeOperation = 'lighter';
-        cars.forEach(v => {
-          v.x += v.vx*dt;
-          if (v.x>1.15) v.x=-0.15;
-          if (v.x<-0.15) v.x=1.15;
-          const vx = v.x*w, vy = v.y*h;
-
-          if (v.type==='head') {
-            // Ultra-bright white with wide glow
-            const r = 22+v.sz*5;
-            const g1 = ctx.createRadialGradient(vx,vy,0,vx,vy,r);
-            g1.addColorStop(0,`rgba(255,255,255,${v.bright*0.95})`);
-            g1.addColorStop(0.12,`rgba(245,248,255,${v.bright*0.65})`);
-            g1.addColorStop(0.35,`rgba(210,225,255,${v.bright*0.2})`);
-            g1.addColorStop(1,'rgba(190,210,255,0)');
-            ctx.fillStyle = g1;
-            ctx.fillRect(vx-r,vy-r,r*2,r*2);
-
-            // Core dots
-            ctx.fillStyle = `rgba(255,255,255,${v.bright})`;
-            ctx.beginPath();
-            ctx.arc(vx-v.sz*0.4,vy,v.sz*0.45,0,Math.PI*2);
-            ctx.arc(vx+v.sz*0.4,vy,v.sz*0.45,0,Math.PI*2);
-            ctx.fill();
-
-            // Horizontal beam streak
-            const dir = v.vx>0?1:-1;
-            const sLen = 35+v.bright*25;
-            const sg = ctx.createLinearGradient(vx,vy,vx+dir*sLen,vy);
-            sg.addColorStop(0,`rgba(255,255,255,${v.bright*0.45})`);
-            sg.addColorStop(1,'rgba(255,255,255,0)');
-            ctx.fillStyle = sg;
-            ctx.fillRect(Math.min(vx,vx+dir*sLen),vy-1.5,Math.abs(sLen),3);
-          } else {
-            const r = 14+v.sz*2;
-            const g1 = ctx.createRadialGradient(vx,vy,0,vx,vy,r);
-            g1.addColorStop(0,`rgba(255,20,0,${v.bright*0.9})`);
-            g1.addColorStop(0.3,`rgba(255,0,0,${v.bright*0.35})`);
-            g1.addColorStop(1,'rgba(255,0,0,0)');
-            ctx.fillStyle = g1;
-            ctx.fillRect(vx-r,vy-r,r*2,r*2);
-            ctx.fillStyle = `rgba(255,25,5,${v.bright})`;
-            ctx.beginPath();
-            ctx.arc(vx-v.sz*0.3,vy,v.sz*0.3,0,Math.PI*2);
-            ctx.arc(vx+v.sz*0.3,vy,v.sz*0.3,0,Math.PI*2);
-            ctx.fill();
-          }
-        });
-        ctx.globalCompositeOperation = 'source-over';
-
-        // Cinematic vignette
-        const vig = ctx.createRadialGradient(w/2,h/2,w*0.22,w/2,h/2,w*0.65);
-        vig.addColorStop(0,'rgba(0,0,0,0)');
-        vig.addColorStop(1,'rgba(0,0,0,0.45)');
-        ctx.fillStyle = vig;
-        ctx.fillRect(0,0,w,h);
-
-        ctx.restore();
-      }
-
-      // ─── LOOP ───
-      function animate(time) {
-        const dt = Math.min(time-lastTime, 50);
-        lastTime = time;
-        const w = rW(), h = rH();
-        ctx.clearRect(0,0,w,h);
-
-        drawPhase2(time,dt,1);
-
-        requestAnimationFrame(animate);
-      }
-      requestAnimationFrame(animate);
-    })();
-
   })();
 
   /* ========== AI SECURITY CANVAS BACKGROUND ========== */
@@ -3380,6 +3311,7 @@
   })();
 
   </script>
+  <script src="/js/photos.js?v=1" defer></script>
   <script>
     document.querySelectorAll('[data-prefill]').forEach(function (a) {
       a.addEventListener('click', function () { if (window.prefillService) window.prefillService(a.getAttribute('data-prefill')); });
