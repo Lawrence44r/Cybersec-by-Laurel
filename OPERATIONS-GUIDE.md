@@ -1297,3 +1297,12 @@ Photographs replace the generated artwork and the old canvas hero. They were cho
 | `pqc-cern-800/1800.webp` | `pexels-a-close-up-view-inside-cern-s-large-hadron-collider-in--6855582.jpg` | PQC "standards" card |
 
 Not used on purpose: photographs of people in Guy Fawkes or skull masks (they tie the brand to hacktivism and a hooded-criminal look that does not suit an authorized-testing practice).
+
+
+---
+
+## Appendix D. Global positioning (added December 2026)
+
+The site no longer presents Laurelshield as Canada-only. The old "Canadian-Focused, Not Global" card is now **"Global Focused"**: based in Calgary and Philadelphia, serving Canada, the US and worldwide. Reworded to match: the Offering 02 tags and audience lines, "Supporting Businesses Around the World", the contact details, the meta, JSON-LD and FAQ markup (area served is now Canada, United States and worldwide; currencies CAD and USD), the PQC page FAQ and the HIPAA page footer line.
+
+Left Canadian on purpose: Offering 02 prices are still shown in CAD; the Insurance Bureau of Canada poll and PIPEDA / Quebec Law 25 figures are Canadian facts (now introduced as examples, alongside GDPR and US breach-notification rules); the terms of service are governed by Alberta law; Calgary stays as the head-office address.
